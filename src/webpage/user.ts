@@ -19,6 +19,7 @@ import {ReportMenu} from "./reporting/report.js";
 import {CDNParams} from "./utils/cdnParams.js";
 import {ImagesDisplay} from "./disimg.js";
 import {File} from "./file.js";
+import {getPreferences} from "./utils/storage/userPreferences.js";
 export const userVolMenu = new Contextmenu<Localuser, string>("user vol stacked", true);
 userVolMenu.addSlider(
 	() => I18n.Voice.userVol(),
@@ -583,6 +584,12 @@ class User extends SnowFlake {
 			() => I18n.user.copyId(),
 			function (this: User) {
 				navigator.clipboard.writeText(this.id);
+			},
+			{
+				visible: () => {
+					const p = getPreferences();
+					return p.advancedInfo;
+				},
 			},
 		);
 		this.contextmenu.addGroup("id");

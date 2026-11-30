@@ -259,6 +259,8 @@
 		"name": "Developer settings",
 		"traces": "Expose traces:"
 	},
+	"showIDs": "Show ids and other information:",
+	"clientInfo": "Show client identifier:",
 	"deviceManage": {
 		"city": "City: $1",
 		"continent": "Continent: $1",

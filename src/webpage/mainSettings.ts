@@ -1138,6 +1138,17 @@ export async function showusersettings(localuser: Localuser) {
 	{
 		const devPortal = settings.addButton(I18n.localuser.devPortal(), {contained: true});
 
+		devPortal.addCheckboxInput(
+			I18n.showIDs(),
+			(_) => {
+				prefs.advancedInfo = _;
+				setPreferences(prefs);
+			},
+			{
+				initState: prefs.advancedInfo,
+			},
+		);
+
 		fetch(localuser.info.api + "/teams", {
 			headers: localuser.headers,
 		}).then(async (teamsRes) => {
@@ -1382,6 +1393,11 @@ export async function showusersettings(localuser: Localuser) {
 			const settings = getDeveloperSettings();
 			settings.gatewayLogging = e;
 			setDeveloperSettings(settings);
+		};
+		devSettings.addCheckboxInput(I18n.clientInfo(), () => {}, {
+			initState: prefs.clientInfo,
+		}).onchange = (_) => {
+			prefs.clientInfo = _;
 		};
 
 		const box2 = devSettings.addCheckboxInput(I18n.devSettings.badUser(), () => {}, {

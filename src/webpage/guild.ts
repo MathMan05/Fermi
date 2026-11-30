@@ -36,6 +36,7 @@ import {ReportMenu} from "./reporting/report.js";
 import {getDeveloperSettings} from "./utils/storage/devSettings.js";
 import {CDNParams} from "./utils/cdnParams.js";
 import {TypeBox} from "./typeBox.js";
+import {getPreferences} from "./utils/storage/userPreferences.js";
 export async function makeInviteMenu(inviteMenu: Options, guild: Guild, url: string) {
 	const invDiv = document.createElement("div");
 	const bansp = ProgessiveDecodeJSON<invitejson[]>(url, {
@@ -322,6 +323,12 @@ class Guild extends SnowFlake {
 			() => I18n.guild.copyId(),
 			function (this: Guild) {
 				navigator.clipboard.writeText(this.id);
+			},
+			{
+				visible: () => {
+					const p = getPreferences();
+					return p.advancedInfo;
+				},
 			},
 		);
 		Guild.contextmenu.addButton(

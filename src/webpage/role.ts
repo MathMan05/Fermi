@@ -142,6 +142,7 @@ import {Emoji} from "./emoji.js";
 import {User} from "./user.js";
 import {Member} from "./member.js";
 import {CDNParams} from "./utils/cdnParams.js";
+import {getPreferences} from "./utils/storage/userPreferences.js";
 class PermissionToggle implements OptionsElement<number> {
 	readonly rolejson: {
 		name: string;
@@ -461,6 +462,12 @@ class RoleList extends Buttons {
 			function (role) {
 				navigator.clipboard.writeText(role.id);
 			},
+			{
+				visible: () => {
+					const p = getPreferences();
+					return p.advancedInfo;
+				},
+			},
 		);
 		return menu;
 	}
@@ -507,6 +514,12 @@ class RoleList extends Buttons {
 			},
 			function (role) {
 				navigator.clipboard.writeText(role.id);
+			},
+			{
+				visible: () => {
+					const p = getPreferences();
+					return p.advancedInfo;
+				},
 			},
 		);
 		return menu;

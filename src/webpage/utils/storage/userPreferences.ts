@@ -59,6 +59,8 @@ export class UserPreferences {
 	showToday = true;
 	clockFormatOverride: ClockFormatOverride = ClockFormatOverride.automatic;
 	tracking: StripTracking = StripTracking.all;
+	advancedInfo = false;
+	clientInfo = false;
 
 	constructor(init?: Partial<UserPreferences>) {
 		Object.assign(this, init);

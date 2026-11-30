@@ -246,6 +246,12 @@ class Message extends SnowFlake {
 			function (this: Message) {
 				navigator.clipboard.writeText(this.id);
 			},
+			{
+				visible: () => {
+					const p = getPreferences();
+					return p.advancedInfo;
+				},
+			},
 		);
 
 		Message.contextmenu.addSeperator();
@@ -301,6 +307,8 @@ class Message extends SnowFlake {
 			() => {},
 			{
 				visible: function () {
+					const p = getPreferences();
+					if (!p.clientInfo) return false;
 					return !!this.nonce && this.nonce.length <= 9 && this.nonce.length !== 0;
 				},
 				enabled: () => false,

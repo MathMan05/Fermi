@@ -38,6 +38,7 @@ import {Tag} from "./tag.js";
 import {CDNParams} from "./utils/cdnParams.js";
 import {TypeBox} from "./typeBox.js";
 import {Hover} from "./hover.js";
+import {getPreferences} from "./utils/storage/userPreferences.js";
 
 class Channel extends SnowFlake {
 	editing!: Message | null;
@@ -295,6 +296,12 @@ class Channel extends SnowFlake {
 			},
 			function (this: Channel) {
 				navigator.clipboard.writeText(this.id);
+			},
+			{
+				visible: () => {
+					const p = getPreferences();
+					return p.advancedInfo;
+				},
 			},
 		);
 	}

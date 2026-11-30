@@ -13,6 +13,7 @@ import {Discovery} from "./discovery.js";
 import {createImg} from "./utils/utils.js";
 import {CDNParams} from "./utils/cdnParams.js";
 import {Hover} from "./hover.js";
+import {getPreferences} from "./utils/storage/userPreferences.js";
 
 class Direct extends Guild {
 	channels: Group[];
@@ -531,6 +532,10 @@ class Group extends Channel {
 			},
 			{
 				group: "id",
+				visible: () => {
+					const p = getPreferences();
+					return p.advancedInfo;
+				},
 			},
 		);
 	}
