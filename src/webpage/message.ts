@@ -1547,7 +1547,10 @@ class Message extends SnowFlake {
 				buttons = document.createElement("div");
 				buttons.classList.add("messageButtons", "flexltr");
 				let addedRec = false;
-				if (this.channel.hasPermission("ADD_REACTIONS")) {
+				if (
+					this.channel.hasPermission("ADD_REACTIONS") &&
+					!this.localuser.perminfo.user.disableSuggestions
+				) {
 					const favs = this.localuser.favorites
 						.emojiReactFreq()
 						.slice(0, 6)

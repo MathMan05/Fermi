@@ -94,6 +94,7 @@
 		"playSticker": "Play animated stickers:",
 		"roleColors": "Disable role colors:",
 		"gradientColors": "Disable gradient coloring:",
+		"disableSuggestions": "Disable emoji suggestions:",
 		"decorations": "Enable avatar decorations:"
 	},
 	"accountNotStart": "Account unable to start",

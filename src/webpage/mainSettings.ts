@@ -837,6 +837,14 @@ export async function showusersettings(localuser: Localuser) {
 		);
 
 		visuals.addCheckboxInput(
+			I18n.accessibility.disableSuggestions(),
+			(t) => {
+				localuser.perminfo.user.disableSuggestions = t;
+			},
+			{initState: localuser.perminfo.user.disableSuggestions},
+		);
+
+		visuals.addCheckboxInput(
 			I18n.accessibility.decorations(),
 			(t) => {
 				localuser.perminfo.user.decorations = t;
