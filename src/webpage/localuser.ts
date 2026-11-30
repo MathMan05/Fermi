@@ -3706,9 +3706,8 @@ class Localuser {
 			return undefined;
 		}
 		const guild = this.guilds.get(guildid);
-		//TODO well, maybe think this over, I set the member count and whatnot, maybe for "large enough" guilds I return a member that's filled out blankly unless its needed to be fully resolved, added stuff to identify to make it work
-		const borked = false;
-		if (!guild || (borked && guild.member_count > 250)) {
+
+		if (!guild) {
 			const unlock = await this.memberLock.acquireLock();
 			try {
 				const req = await fetch(this.info.api + "/guilds/" + guildid + "/members/" + id, {
