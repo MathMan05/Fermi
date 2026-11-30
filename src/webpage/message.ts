@@ -1478,7 +1478,7 @@ class Message extends SnowFlake {
 			if (premessage && !unreadLine) {
 				const prevTime = new Date(premessage.getUnixTime());
 				datelineNeeded =
-					thisTime.getDay() !== prevTime.getDay() ||
+					thisTime.getDate() !== prevTime.getDate() ||
 					thisTime.getMonth() !== prevTime.getMonth() ||
 					thisTime.getFullYear() !== prevTime.getFullYear();
 			} else {
