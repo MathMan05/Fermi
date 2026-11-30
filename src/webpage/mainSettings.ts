@@ -4,7 +4,7 @@ import {applicationJson, ConnectionJson, expSessionJson} from "./jsontypes";
 import {Localuser, trace, traceObj} from "./localuser";
 import {MarkDown} from "./markdown";
 import {oauthScopes} from "./oauth2/util";
-import {buttonColor, Dialog, FormError, Settings} from "./settings";
+import {buttonColor, Dialog, FormError, Options, Settings} from "./settings";
 import {SuperUser} from "./superuser";
 import {CDNParams} from "./utils/cdnParams";
 import {getDeveloperSettings, setDeveloperSettings} from "./utils/storage/devSettings";
@@ -18,7 +18,109 @@ import {
 	ThemeOption,
 } from "./utils/storage/userPreferences";
 import {createImg, getapiurls, installPGet, saveFile, setTheme, SW} from "./utils/utils";
-
+async function manageApplication(
+	local: Localuser,
+	appId = "",
+	container: Options,
+	deleteButton: () => void,
+) {
+	if (local.perminfo.applications) {
+		for (const item of Object.keys(local.perminfo.applications)) {
+			local.botTokens.set(item, local.perminfo.applications[item]);
+		}
+	}
+	const res = await fetch(local.info.api + "/applications/" + appId, {
+		headers: local.headers,
+	});
+	const json = await res.json();
+	const form = container.addSubForm(json.name, () => {}, {
+		fetchURL: local.info.api + "/applications/" + appId,
+		method: "PATCH",
+		headers: local.headers,
+		traditionalSubmit: true,
+	});
+	form.addTextInput(I18n.localuser.appName(), "name", {initText: json.name});
+	form.addMDInput(I18n.localuser.description(), "description", {
+		initText: json.description,
+	});
+	form.addImageInput("Icon:", "icon", {
+		clear: true,
+		initImg: json.icon
+			? local.info.cdn + "/app-icons/" + appId + "/" + json.icon + new CDNParams({expectedSize: 96})
+			: "",
+	});
+	form.addTextInput(I18n.localuser.privacyPolcyURL(), "privacy_policy_url", {
+		initText: json.privacy_policy_url,
+	});
+	form.addText(I18n.localuser.appID(appId));
+	form.options.addForm(
+		"",
+		(res) => {
+			const r = res as {secret: string};
+			const d = new Dialog("");
+			d.options.addText(I18n.localuser.clientSecret(r.secret));
+			d.options.addButtonInput("", I18n.localuser.done(), () => {
+				d.hide();
+			});
+			d.show();
+		},
+		{
+			submitText: I18n.localuser.showSecret(),
+			fetchURL: local.info.api + `/applications/${appId}/reset`,
+			method: "POST",
+			headers: local.headers,
+		},
+	);
+	form.addTextInput(I18n.localuser.TOSURL(), "terms_of_service_url", {
+		initText: json.terms_of_service_url,
+	});
+	form.addCheckboxInput(I18n.localuser.publicAvaliable(), "bot_public", {
+		initState: json.bot_public,
+	});
+	form.addCheckboxInput(I18n.localuser.requireCode(), "bot_require_code_grant", {
+		initState: json.bot_require_code_grant,
+	});
+	//TODO remove this conditional once https://codeberg.org/MelodyChat/Harmony/pulls/278 is merged
+	if (false as boolean)
+		form.addMDInput(I18n.localuser.redirURIs(), "redirect_uris", {
+			initText: json.redirect_uris.join("\n"),
+		});
+	form.addPreprocessor((_) => {
+		if ("redirect_uris" in _ && typeof _.redirect_uris === "string") {
+			_.redirect_uris = _.redirect_uris.split("\n");
+		}
+	});
+	form.addButtonInput("", I18n.localuser[json.bot ? "manageBot" : "addBot"](), async () => {
+		if (!json.bot) {
+			if (!confirm(I18n.localuser.confirmAddBot())) {
+				return;
+			}
+			const updateRes = await fetch(local.info.api + "/applications/" + appId + "/bot", {
+				method: "POST",
+				headers: local.headers,
+			});
+			const updateJSON = await updateRes.json();
+			local.botTokens.set(appId, updateJSON.token);
+		}
+		local.manageBot(appId, form);
+	});
+	form.addButtonInput("", I18n.applications.delete(), () => {
+		const sub = form.addSubForm(
+			I18n.applications.delete(),
+			() => {
+				deleteButton();
+				container.returnFromSub();
+			},
+			{
+				fetchURL: local.info.api + "/applications/" + appId + "/delete",
+				method: "POST",
+				headers: local.headers,
+				submitText: I18n.delete(),
+			},
+		);
+		sub.addText(I18n.applications.sure(json.name));
+	});
+}
 export async function showusersettings(localuser: Localuser) {
 	const prefs = getPreferences();
 	const localSettings = getLocalSettings();
@@ -1161,7 +1263,7 @@ export async function showusersettings(localuser: Localuser) {
 						if (json.message) form.error("name", json.message);
 						else {
 							devPortal.returnFromSub();
-							localuser.manageApplication(json.id, devPortal, () => {
+							manageApplication(localuser, json.id, devPortal, () => {
 								form.options.deleteElm(button);
 							});
 						}
@@ -1219,7 +1321,7 @@ export async function showusersettings(localuser: Localuser) {
 							container.appendChild(name);
 
 							container.addEventListener("click", async () => {
-								localuser.manageApplication(application.id, devPortal, () => {
+								manageApplication(localuser, application.id, devPortal, () => {
 									appListContainer.remove();
 								});
 							});

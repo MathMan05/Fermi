@@ -20,7 +20,7 @@ import {
 	pollUpdateJson,
 } from "./jsontypes.js";
 import {Member} from "./member.js";
-import {Dialog, Form, FormError, Options} from "./settings.js";
+import {Dialog, Form, FormError} from "./settings.js";
 import {getTextNodeAtPosition, MarkDown} from "./markdown.js";
 import {Bot} from "./bot.js";
 import {Role} from "./role.js";
@@ -2641,109 +2641,6 @@ class Localuser {
 	}
 
 	readonly botTokens = new Map<string, string>();
-	async manageApplication(appId = "", container: Options, deleteButton: () => void) {
-		if (this.perminfo.applications) {
-			for (const item of Object.keys(this.perminfo.applications)) {
-				this.botTokens.set(item, this.perminfo.applications[item]);
-			}
-		}
-		const res = await fetch(this.info.api + "/applications/" + appId, {
-			headers: this.headers,
-		});
-		const json = await res.json();
-		const form = container.addSubForm(json.name, () => {}, {
-			fetchURL: this.info.api + "/applications/" + appId,
-			method: "PATCH",
-			headers: this.headers,
-			traditionalSubmit: true,
-		});
-		form.addTextInput(I18n.localuser.appName(), "name", {initText: json.name});
-		form.addMDInput(I18n.localuser.description(), "description", {
-			initText: json.description,
-		});
-		form.addImageInput("Icon:", "icon", {
-			clear: true,
-			initImg: json.icon
-				? this.info.cdn +
-					"/app-icons/" +
-					appId +
-					"/" +
-					json.icon +
-					new CDNParams({expectedSize: 96})
-				: "",
-		});
-		form.addTextInput(I18n.localuser.privacyPolcyURL(), "privacy_policy_url", {
-			initText: json.privacy_policy_url,
-		});
-		form.addText(I18n.localuser.appID(appId));
-		form.options.addForm(
-			"",
-			(res) => {
-				const r = res as {secret: string};
-				const d = new Dialog("");
-				d.options.addText(I18n.localuser.clientSecret(r.secret));
-				d.options.addButtonInput("", I18n.localuser.done(), () => {
-					d.hide();
-				});
-				d.show();
-			},
-			{
-				submitText: I18n.localuser.showSecret(),
-				fetchURL: this.info.api + `/applications/${appId}/reset`,
-				method: "POST",
-				headers: this.headers,
-			},
-		);
-		form.addTextInput(I18n.localuser.TOSURL(), "terms_of_service_url", {
-			initText: json.terms_of_service_url,
-		});
-		form.addCheckboxInput(I18n.localuser.publicAvaliable(), "bot_public", {
-			initState: json.bot_public,
-		});
-		form.addCheckboxInput(I18n.localuser.requireCode(), "bot_require_code_grant", {
-			initState: json.bot_require_code_grant,
-		});
-		//TODO remove this conditional once https://codeberg.org/MelodyChat/Harmony/pulls/278 is merged
-		if (false as boolean)
-			form.addMDInput(I18n.localuser.redirURIs(), "redirect_uris", {
-				initText: json.redirect_uris.join("\n"),
-			});
-		form.addPreprocessor((_) => {
-			if ("redirect_uris" in _ && typeof _.redirect_uris === "string") {
-				_.redirect_uris = _.redirect_uris.split("\n");
-			}
-		});
-		form.addButtonInput("", I18n.localuser[json.bot ? "manageBot" : "addBot"](), async () => {
-			if (!json.bot) {
-				if (!confirm(I18n.localuser.confirmAddBot())) {
-					return;
-				}
-				const updateRes = await fetch(this.info.api + "/applications/" + appId + "/bot", {
-					method: "POST",
-					headers: this.headers,
-				});
-				const updateJSON = await updateRes.json();
-				this.botTokens.set(appId, updateJSON.token);
-			}
-			this.manageBot(appId, form);
-		});
-		form.addButtonInput("", I18n.applications.delete(), () => {
-			const sub = form.addSubForm(
-				I18n.applications.delete(),
-				() => {
-					deleteButton();
-					container.returnFromSub();
-				},
-				{
-					fetchURL: this.info.api + "/applications/" + appId + "/delete",
-					method: "POST",
-					headers: this.headers,
-					submitText: I18n.delete(),
-				},
-			);
-			sub.addText(I18n.applications.sure(json.name));
-		});
-	}
 	async manageBot(appId = "", container: Form) {
 		const res = await fetch(this.info.api + "/applications/" + appId, {
 			headers: this.headers,
