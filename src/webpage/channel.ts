@@ -305,12 +305,12 @@ class Channel extends SnowFlake {
 			},
 		);
 	}
-	unmuteChannel() {
+	async unmuteChannel() {
 		const mute_config = {
 			selected_time_window: -1,
 			end_time: 0,
 		};
-		fetch(this.info.api + "/users/@me/guilds/" + this.guild.id + "/settings", {
+		await fetch(this.info.api + "/users/@me/guilds/" + this.guild.id + "/settings", {
 			method: "PATCH",
 			headers: this.headers,
 			body: JSON.stringify({
