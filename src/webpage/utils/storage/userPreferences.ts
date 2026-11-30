@@ -77,7 +77,7 @@ export async function setPreferences(prefs: UserPreferences): Promise<void> {
 
 //region Migration from untyped storage
 async function migrateOldPreferences(): Promise<void> {
-	const prefs = await getPreferences();
+	const prefs = getPreferences();
 	const oldBlogUpdates = localStorage.getItem("blogUpdates");
 	let mod = false;
 
