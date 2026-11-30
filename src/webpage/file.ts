@@ -5,7 +5,7 @@ import {makePlayBox, MediaPlayer} from "./media.js";
 import {I18n} from "./i18n.js";
 import {createImg} from "./utils/utils.js";
 import {Contextmenu} from "./contextmenu.js";
-class File {
+export class File {
 	readonly owner: Message | null;
 	id: string;
 	filename: string;
@@ -44,7 +44,13 @@ class File {
 		this.content_type = fileJSON.content_type;
 		this.size = fileJSON.size;
 	}
-	getHTML(temp: boolean = false, fullScreen = false, OSpoiler = false, max = 96 * 3, gallery = false): HTMLElement {
+	getHTML(
+		temp: boolean = false,
+		fullScreen = false,
+		OSpoiler = false,
+		max = 96 * 3,
+		gallery = false,
+	): HTMLElement {
 		function makeSpoilerHTML(): HTMLElement {
 			const spoil = document.createElement("div");
 			spoil.classList.add("fSpoil");
@@ -202,9 +208,10 @@ class File {
 			return newUrl;
 		}
 	}
+	static player = new MediaPlayer();
 	private getAudioHTML(url: Promise<string> | void) {
 		const src = this.proxy_url || this.url;
-		return makePlayBox(src, player, 0, url);
+		return makePlayBox(src, File.player, 0, url);
 	}
 	upHTML(
 		files: Blob[],
@@ -326,6 +333,3 @@ class File {
 		);
 	}
 }
-
-const player = new MediaPlayer();
-export {File};
