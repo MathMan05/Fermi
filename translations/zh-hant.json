@@ -17,15 +17,17 @@
 		"home": "首頁",
 		"listtitle": "也許您是想去這些地方",
 		"login": "登入",
-		"report": "如果您在客戶端發現此頁面，請回報：",
+		"report": "如果您在用戶端發現此頁面，請回報：",
 		"reset": "重設密碼頁面",
-		"title": "看來您迷路了",
+		"title": "看來您已搞不清楚了",
 		"whatelse": "您認為應該還會發生什麼事？",
 		"whereever": "無論這在哪裡"
 	},
 	"nomics": "找不到麥克風",
 	"mfa": {
 		"totp": "一次性驗證碼",
+		"password": "密碼",
+		"passwordCond": "密碼：",
 		"webauthn": "通行密鑰",
 		"backup": "後援代碼",
 		"backupIn": "後援代碼：",
@@ -33,6 +35,7 @@
 		"backupWorked": "後援代碼可以正常使用，但您應該使用剩餘的 $1 個{{PLURAL:$1|代碼}}來重設雙因素驗證",
 		"backupFailed": "後援代碼檔案無法繞過雙因素驗證。"
 	},
+	"nosymstem": "無系統訊息",
 	"filesize": {
 		"B": "B",
 		"KB": "KB",
@@ -259,6 +262,8 @@
 		"name": "開發人員設定",
 		"traces": "暴露痕跡："
 	},
+	"showIDs": "顯示ID及其他資訊：",
+	"clientInfo": "顯示客戶識別碼：",
 	"deviceManage": {
 		"city": "城市：$1",
 		"continent": "大陸：$1",
@@ -298,13 +303,20 @@
 	"emojiSelect": "表情符號：",
 	"gifProvidor": "Gif 提供者：",
 	"showTodayAt": "顯示今日於：",
+	"stripTrackingInfo": "追蹤清除層級：",
+	"tracking": {
+		"all": "清除所有的追蹤",
+		"known": "僅清除已知的追蹤",
+		"none": "不清除追蹤"
+	},
 	"errorReconnect": "無法連接到伺服器，將在 **$1** 秒後重試…",
 	"favoriteGifs": "收藏的 Gif 圖檔",
 	"folder": {
 		"color": "資料夾色彩：",
 		"create": "建立新資料夾",
 		"edit": "編輯資料夾",
-		"name": "資料夾名稱："
+		"name": "資料夾名稱：",
+		"delete": "刪除資料夾"
 	},
 	"form": {
 		"captcha": "請等一下，您是人類嗎？"
@@ -602,6 +614,7 @@
 		"appID": "應用程式 ID： $1",
 		"showSecret": "顯示客戶端密鑰",
 		"clientSecret": "客戶端密鑰：$1",
+		"done": "完成",
 		"secret": "密鑰",
 		"publicAvaliable": "讓機器人可以公開邀請？",
 		"refreshPage": "重整以套用",

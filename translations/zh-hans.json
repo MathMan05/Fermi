@@ -270,6 +270,8 @@
 		"name": "开发者设置",
 		"traces": "暴露痕迹："
 	},
+	"showIDs": "显示 ID 和其他信息：",
+	"clientInfo": "显示客户端标识符：",
 	"deviceManage": {
 		"city": "城市：$1",
 		"continent": "大陆：$1",
@@ -309,6 +311,12 @@
 	"emojiSelect": "表情符号：",
 	"gifProvidor": "Gif 提供者：",
 	"showTodayAt": "显示今日于：",
+	"stripTrackingInfo": "追踪清除等级：",
+	"tracking": {
+		"all": "清除所有追踪",
+		"known": "仅清除已知追踪",
+		"none": "不清除追踪"
+	},
 	"errorReconnect": "无法连接到服务器，将在 **$1** 秒后重试…",
 	"favoriteGifs": "收藏的GIF",
 	"folder": {
