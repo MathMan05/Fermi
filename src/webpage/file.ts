@@ -5,9 +5,9 @@ import {makePlayBox, MediaPlayer} from "./media.js";
 import {I18n} from "./i18n.js";
 import {createImg} from "./utils/utils.js";
 import {Contextmenu} from "./contextmenu.js";
-export class File {
+import {SnowFlake} from "./snowflake.js";
+export class File extends SnowFlake {
 	readonly owner: Message | null;
-	id: string;
 	filename: string;
 	content_type: string;
 	width: number | undefined;
@@ -33,8 +33,8 @@ export class File {
 		return menu;
 	}
 	constructor(fileJSON: filejson, owner: Message | null) {
+		super(fileJSON.id);
 		this.owner = owner;
-		this.id = fileJSON.id;
 		this.filename = fileJSON.filename;
 		this.content_type = fileJSON.content_type;
 		this.width = fileJSON.width;
