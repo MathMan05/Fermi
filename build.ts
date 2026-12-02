@@ -107,7 +107,6 @@ async function moveFiles(curPath: string, newPath: string, first = true) {
 				if (file.includes("sitemap")) {
 					if (urlMaybe) {
 						let map = (await fs.readFile(path.join(curPath, file))).toString();
-						//@ts-expect-error I don't know TS just doesn't seem to know I'm on modern JS
 						map = map.replaceAll("$$$", urlMaybe);
 
 						await fs.writeFile(path.join(newPath, file), map);
