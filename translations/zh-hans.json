@@ -105,6 +105,7 @@
 		"playSticker": "播放动态贴纸：",
 		"roleColors": "禁用角色颜色：",
 		"gradientColors": "禁用渐变着色：",
+		"disableSuggestions": "禁用表情符号建议：",
 		"decorations": "启用头像装饰："
 	},
 	"accountNotStart": "账号无法启动",

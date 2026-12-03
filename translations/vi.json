@@ -2,8 +2,12 @@
 	"@metadata": {
 		"authors": [
 			"Bapham123",
-			"Duongvu"
+			"Duongvu",
+			"Thingofme"
 		]
+	},
+	"accessibility": {
+		"disableSuggestions": "Bỏ gợi ý emoji:"
 	},
 	"logout": {
 		"error": {

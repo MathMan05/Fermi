@@ -10,6 +10,7 @@
 		]
 	},
 	"2faCode": "2段階認証コード：",
+	"donateMessage": "Fermiは寄付によって成り立っています。寄付をご検討ください！\nどんなことでも助けになります！",
 	"404": {
 		"404": "404 ページが見つかりません",
 		"app": "アプリへ",
@@ -23,6 +24,25 @@
 		"whatelse": "他に何が起こるべきだと思いますか?",
 		"whereever": "どこでも"
 	},
+	"nomics": "マイクが見つかりません",
+	"mfa": {
+		"totp": "TOTP",
+		"password": "パスワード",
+		"passwordCond": "パスワード：",
+		"webauthn": "パスキー",
+		"backup": "バックアップ コード",
+		"backupIn": "バックアップ コード：",
+		"giveBackupFile": "バックアップ コード ファイルを使用する",
+		"backupWorked": "バックアップ コードは機能しましたが、残っている$1{{PLURAL:$1|個のコード}}で2要素認証をリセットした方が良いでしょう。",
+		"backupFailed": "バックアップ コード ファイルは2要素認証を回避できませんでした"
+	},
+	"nosymstem": "システムメッセージはありません",
+	"filesize": {
+		"B": "B",
+		"KB": "KB",
+		"MB": "MB",
+		"GB": "GB"
+	},
 	"onboarding": {
 		"name": "オンボーディング",
 		"disable": "オンボーディングを無効化",
@@ -33,9 +53,11 @@
 		"enable": "オンボーディングを有効化",
 		"title": "$1へようこそ！"
 	},
+	"copyMedia": "メディアURLをコピーする",
 	"DMs": {
 		"add": "このDMに誰かを追加する",
 		"close": "DMを閉じる",
+		"copyURL": "DM URLをコピーする",
 		"copyId": "DMのIDをコピー",
 		"markRead": "既読にする",
 		"name": "ダイレクトメッセージ"
@@ -44,6 +66,7 @@
 	"dismiss": "完了",
 	"UrlGen": "URLジェネレータ",
 	"Voice": {
+		"userVol": "利用者の音量：",
 		"status": {
 			"badWS": "WSからの不正なレスポンス",
 			"conectionFailed": "接続に失敗しました",
@@ -67,10 +90,15 @@
 			"never": "常にしない"
 		},
 		"name": "アクセシビリティ",
+		"visuals": "見た目",
+		"animations": "アニメーション",
 		"playGif": "GIFを再生します:",
 		"playIcon": "アニメ絵アイコンを再生する:",
+		"playEmoji": "アニメーション絵文字を再生する：",
+		"playSticker": "アニメーション ステッカーを再生する：",
 		"roleColors": "ロールの色を無効にする：",
 		"gradientColors": "色のグラデーションを無効にする：",
+		"disableSuggestions": "絵文字の提案を無効にする：",
 		"decorations": "アバターの装飾を有効にする："
 	},
 	"accountNotStart": "アカウントを開始できません",
@@ -110,6 +138,9 @@
 	},
 	"bio": "自己紹介：",
 	"blankMessage": "空白のメッセージ",
+	"sentAttachment": "添付ファイルを送信しました",
+	"sentPoll": "投票を送信しました",
+	"sentSticker": "ステッカーを送信しました",
 	"blog": {
 		"blog": "ブログ",
 		"blogUpdates": "アプリを開ける時にブログの更新を受け取る:",
@@ -124,6 +155,7 @@
 	"cancel": "キャンセル",
 	"channel": {
 		"SlowmodeCool": "低速モードのクールダウン: $1",
+		"copyURL": "チャンネルのURLをコピー",
 		"TimeOutCool": "次の時間までタイムアウト: $1",
 		"allowIcons": "独自のチャンネルアイコンを許可する",
 		"announcement": "アナウンス",
@@ -156,8 +188,10 @@
 		"voice": "ボイス",
 		"deleteThread": "スレッドを削除",
 		"hideThreads": "非アクティブになれば隠す",
-		"forum": "フォーラム"
+		"forum": "フォーラム",
+		"addChannel": "チャンネルを追加"
 	},
+	"charLeft": "残り$1{{PLURAL:$1|文字}}",
 	"threads": {
 		"leave": "スレッドから退出",
 		"join": "スレッドに参加",
@@ -216,6 +250,7 @@
 	"createAccount": "アカウントを作成",
 	"delete": "削除",
 	"deleteConfirm": "メッセージを削除します。よろしいですか？",
+	"deleteConfirmPoll": "投票を今すぐ終了しますか？",
 	"devSettings": {
 		"badUser": "過剰な情報を送信する不正な利用者オブジェクトのログ記録を有効にする：",
 		"cache": "Service Worker のキャッシュ マップ ファイルを有効にする：",
@@ -224,11 +259,13 @@
 		"clearWellKnowns": ".well-known レコードを再取得する：",
 		"description": "これらは、HarmonyやFermiの開発者向け設定です。何をしているのか分からない場合は、これらの設定を変更しないでください。",
 		"gatewayComp": "ゲートウェイ圧縮を無効にする：",
-		"reportSystem": "試験的な通報機能を有効にする：",
+		"reportSystem": "試験的な通報機能（サーバには未実装）を有効にする：",
 		"logGateway": "受信したゲートウェイ イベントを記録します (ログレベル情報):",
 		"name": "開発者設定",
 		"traces": "トレースを公開："
 	},
+	"showIDs": "IDおよびその他の情報を表示する：",
+	"clientInfo": "クライアント識別子を表示する：",
 	"deviceManage": {
 		"city": "都市: $1",
 		"continent": "大陸: $1",
@@ -245,6 +282,7 @@
 		"region": "地域: $1",
 		"title": "セッションの管理"
 	},
+	"addGuild": "ギルドを追加する",
 	"discovery": "ディスコバリー",
 	"dms": "メッセージ",
 	"edit": "編集",
@@ -265,13 +303,21 @@
 		"upload": "絵文字をアップロードする"
 	},
 	"emojiSelect": "絵文字:",
+	"gifProvidor": "Gifのプロバイダ：",
+	"stripTrackingInfo": "追跡解除のレベル：",
+	"tracking": {
+		"all": "全ての追跡を解除する",
+		"known": "既知の追跡のみ解除する",
+		"none": "追跡を解除しない"
+	},
 	"errorReconnect": "サーバーに接続できません。** $1 ** 秒後に再試行します...",
 	"favoriteGifs": "お気に入りのGIF",
 	"folder": {
 		"color": "フォルダの色:",
 		"create": "新しいフォルダを作成",
 		"edit": "フォルダ編集",
-		"name": "フォルダ名前:"
+		"name": "フォルダ名前:",
+		"delete": "フォルダを削除"
 	},
 	"form": {
 		"captcha": "待って、あなたは人間ですか？"
@@ -279,6 +325,7 @@
 	"friends": {
 		"addfriend": "友達を追加",
 		"addfriendpromt": "ユーザー名で友達を追加:",
+		"requestsent": "リクエストが送信されました！",
 		"all": "全て",
 		"all:": "友達全員:",
 		"blocked": "ブロック中",
@@ -296,7 +343,7 @@
 	},
 	"goThere": "はい、行きましょう",
 	"goThereTrust": "今後、このドメインを頼する",
-	"goingToURL": "このリンクをクリックすると、次のウェブサイトに移動します: $1",
+	"goingToURL": "このリンクをクリックすると、$1 が新しいタブで開きます。本当に移動しますか？",
 	"group": {
 		"createdm": "DMを作って!",
 		"edit": "グループチャットを編集",
@@ -322,6 +369,8 @@
 		"banner:": "バナー：",
 		"bans": "禁止したユーザー",
 		"boostMessage?": "このギルドをブーストする人がいたら、メッセージを送信します！",
+		"banId": "IDでBAN",
+		"idSel": "ID：",
 		"community": "コミュニティ",
 		"confirmDelete": "$1を削除します。よろしいですか？",
 		"confirmLeave": "退出します。よろしいですか？",
@@ -377,15 +426,47 @@
 		"templateNameShort": "テンプレート名は2文字以上である必要があります",
 		"templateURL": "テンプレートへのリンク： $1",
 		"templates": "テンプレート",
+		"templcateMetaDesc": "テンプレートによって、このギルドを、他の利用者が自らのギルドの基礎として使用できるようにします。このギルドのチャンネル、ロール、設定はコピーされますが、ギルド内のメッセージやBot、ギルドのアイコンはコピーされません。",
+		"topic:": "トピック：",
+		"unknownRole": "@不明なロール",
+		"viewTemplate": "テンプレートを表示する",
 		"yesDelete": "はい",
 		"yesLeave": "はい"
 	},
+	"donate": {
+		"title": "寄付の方法",
+		"donate": "寄付する",
+		"desc": "Fermiに寄付することで、プロジェクトを将来にわたって継続する手助けになります！",
+		"mdText": "[今日、Fermiに寄付する]($1)",
+		"lead": {
+			"title": "リード デベロッパを支援する",
+			"desc": "HarmonyとFermiのリード デベロッパを支援しましょう。彼らはFermiをゼロから構築し、Harmonyのリード メンテナを務めています。"
+		},
+		"host": {
+			"title": "ホストを支援する",
+			"desc": "Harmonyのメインインスタンスを支援しましょう！リーダシップを発揮しながら、プロジェクトを未来へ導いています。そして、Harmonyのコードベースとなる多くのコードをレビューしています。\nCashApp：$1"
+		}
+	},
 	"hideBlockedMessages": "ブロックしたメッセージ",
+	"home": {
+		"icon": "$1のインスタンスのアイコン",
+		"uptimeStats": "稼働時間：\n  全期間：$1%\n  今週：$2%\n  今日：$3%",
+		"warnOffiline": "インスタンスがオフラインのため、接続できません"
+	},
 	"htmlPages": {
+		"addBot": "ギルドに追加する",
+		"alreadyHave": "すでにアカウントをお持ちですか？",
+		"box3description": "バグ報告、コード、あるいはミスタイプの指摘だけでも、私たちはあらゆる支援を常に歓迎しています。",
+		"box4description": "Fermiが機能するために依存しているバックエンドであるHarmonyの維持にご協力ください！バグ報告、機能のリクエスト、ドキュメント執筆など、どんなことでも歓迎します！",
+		"box3title": "Fermiに貢献する",
+		"box4title": "Harmonyに貢献する",
+		"compatableInstances": "Harmony互換のインスタンス：",
 		"createAccount": "アカウントを作成",
 		"dobField": "生年月日：",
 		"emailField": "メールアドレス:",
 		"idpermissions": "このことでボットは:",
+		"instanceField": "インスタンス：",
+		"loaddesc": "そこまで時間はかからないはずです",
 		"loadingText": "Fermiが読み込まれています",
 		"loginButton": "ログイン",
 		"noAccount": "アカウントをお持ちではありませんか？",
@@ -393,19 +474,41 @@
 		"pwField": "パスワード：",
 		"switchaccounts": "アカウントを切り替える",
 		"trans": "翻訳する",
+		"transDesc": "Fermiをご自身の言語へ翻訳するご協力をお願いします！",
 		"transTitle": "Fermiを翻訳する",
 		"userField": "ユーザー名:",
 		"welcomeJank": "Fermiへようこそ"
 	},
+	"incorrectURLS": "## このインスタンスは正常でないリンクを送信しているようです\n### あなたがインスタンスのオーナーである場合は、 [こちら](https://docs.melodychat.org/setup/server/) の *Connecting from remote machines* を参照の上、修正をお願いします。\n インスタンスに接続するために、自動でこのエラーの修正を試みてもよろしいですか？",
+	"instInfo": "インスタンスの情報",
+	"instanceInfo": {
+		"contact": "インスタンス管理者にメールする",
+		"frontPage": "[フロントページ]($1)",
+		"name": "インスタンスの情報",
+		"publicUrl": "[公開リンク]($1)",
+		"tosPage": "[利用規約]($1)"
+	},
 	"instanceStats": {
+		"members": "メンバー数：$1",
+		"messages": "メッセージ数：$1",
+		"name": "インスタンスの統計：$1",
 		"servers": "ギルド: $1",
 		"users": "登録ユーザー: $1"
 	},
 	"interactions": {
 		"ephemeralDismiss": "メッセージを閉じる",
-		"onlyYou": "これはあなただけに表示されています"
+		"failed": "対話失敗",
+		"nonsence": "サーバが、存在しない$1型のコンポーネントを送信しました",
+		"notImpl": "Fermiは、$1型のコンポーネントをまだ実装していません",
+		"onlyYou": "これはあなただけに表示されています",
+		"replyline": "対話を開始しました",
+		"started": "対話を処理中...",
+		"worked": "対話に成功しました"
 	},
 	"invite": {
+		"accept": "受け入れる",
+		"alreadyJoined": "すでに加入済みです",
+		"joining": "参加しています...",
 		"channel:": "チャンネル:",
 		"createInvite": "招待を作成",
 		"createdAt": "$1で作成",
@@ -414,8 +517,16 @@
 		"forChannel": "チャンネル: $1",
 		"inviteLinkCode": "招待リンク/コード",
 		"inviteMaker": "招待メーカー",
+		"invitedBy": "$1によって招待されました",
+		"joinUsing": "招待を使用してギルドに参加する",
+		"loginOrCreateAccount": "ログインまたはアカウントを作成",
+		"longInvitedBy": "$1が、あなたを$2に招待しました",
+		"maxUses": "最大使用回数：$1",
 		"never": "期限なし",
-		"notFound": "招待状が見つかりません"
+		"noAccount": "アカウントを作成して招待を受け入れる",
+		"notFound": "招待状が見つかりません",
+		"subtext": "$2内・$1",
+		"used": "$1{{PLURAL:$1|回}}使用済"
 	},
 	"inviteOptions": {
 		"12h": "12時間",
@@ -425,13 +536,19 @@
 		"30m": "30分",
 		"6h": "6時間",
 		"7d": "7日",
+		"limit": "$1 回{{PLURAL:$1|使用枠}}",
 		"never": "期限なし",
 		"noLimit": "∞",
 		"title": "フレンドを招待する"
 	},
+	"jankInfo": "クライアントの情報",
 	"leaveGuild": "ギルドを脱退",
+	"leaving": "Harmonyを離れようとしています",
 	"loaded": "ロード済み",
 	"localuser": {
+		"security": "セキュリティ",
+		"advanced": "高度な設定",
+		"danger": "危険ゾーン",
 		"2faCode:": "コード：",
 		"2faDisable": "2FAを無効にする",
 		"2faEnable": "2FAを有効にする",
