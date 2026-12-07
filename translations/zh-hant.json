@@ -1028,7 +1028,31 @@
 			"activitiesDOTread": "讀取活動",
 			"activitiesDOTwrite": "新增活動",
 			"applicationsDOTbuildsDOTread": "讀取建置資料",
-			"applicationsDOTbuildsDOTupload": "上傳建置檔"
+			"applicationsDOTbuildsDOTupload": "上傳建置檔",
+			"applicationsDOTcommands": "增加指令至公會",
+			"applicationsDOTcommandsDOTupdate": "更新命令",
+			"applicationsDOTcommandsDOTpermissionsDOTupdate": "更新指令權限",
+			"applicationsDOTentitlements": "讀取應用程式的資格",
+			"applicationsDOTstoreDOTupdate": "儲存更新",
+			"bot": "新增一個機器人",
+			"connections": "讀取連線",
+			"dm_channelsDOTread": "讀取私訊",
+			"email": "讀取電子郵件位址",
+			"gdmDOTjoin": "加入群組私訊",
+			"guilds": "讀取工會",
+			"guildsDOTjoin": "加入適合你的公會",
+			"guildsDOTmembersDOTread": "讀取公會成員",
+			"identify": "讀取使用者資訊",
+			"messagesDOTread": "閱讀所有訊息",
+			"relationshipsDOTread": "讀取好友清單",
+			"role_connectionsDOTwrite": "更新連線",
+			"rpc": "控制客戶端",
+			"rpcDOTactivitiesDOTwrite": "開始活動",
+			"rpcDOTnotificationsDOTread": "讀取活動",
+			"rpcDOTvoiceDOTread": "讀取語音狀態",
+			"rpcDOTvoiceDOTwrite": "寫入語音狀態",
+			"voice": "為您連結語音聊天",
+			"webhookDOTincoming": "建立一個webhook"
 		}
 	},
 	"user": {
@@ -1077,7 +1101,8 @@
 		"shortcuts": "快捷鍵",
 		"empty": "<未設定按鍵綁定>",
 		"descs": {
-			"gifSearch": "搜尋 GIF："
+			"gifSearch": "搜尋 GIF：",
+			"search": "搜尋："
 		}
 	},
 	"domain": {
