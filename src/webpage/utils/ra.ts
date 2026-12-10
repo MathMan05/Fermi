@@ -43,11 +43,18 @@ export async function useCode(fingerprint: string, localuser: Localuser) {
 	});
 	d.show();
 }
+async function inview() {
+	if (("hidden" in document) as boolean) {
+		while (document.hidden) await new Promise((res) => setTimeout(res, 1000));
+	} else {
+		while (!document.hasFocus()) await new Promise((res) => setTimeout(res, 1000));
+	}
+}
 export function makeCode() {
 	const div = document.createElement("div");
 	div.classList.add("raarea");
 	let ws: WebSocket | undefined = undefined;
-	return {
+	const obj = {
 		div,
 		setInfo: async (api: string, gateway: string, cdn: string) => {
 			const {promise, resolve} = Promise.withResolvers<string>();
@@ -63,10 +70,20 @@ export function makeCode() {
 				false,
 				["encrypt", "decrypt"],
 			) as Promise<CryptoKeyPair>;
-			if (ws) {
-				ws.close();
+			const old = ws;
+
+			const t = (ws = new WebSocket(url));
+			if (old) {
+				old.close();
 			}
-			ws = new WebSocket(url);
+			ws.onclose = async () => {
+				if (t === ws) {
+					div.innerHTML = "";
+					await inview();
+					ws = undefined;
+					obj.setInfo(api, gateway, cdn);
+				}
+			};
 			ws.onmessage = async (m) => {
 				const obj = JSON.parse(m.data);
 				handleMessage(obj, ws!, await kp, div, cdn, api, resolve);
@@ -74,6 +91,7 @@ export function makeCode() {
 			return promise;
 		},
 	};
+	return obj;
 }
 async function makeQRcode(url: string): Promise<HTMLElement> {
 	const div = document.createElement("div");
@@ -143,6 +161,7 @@ async function handleMessage(
 				.replaceAll("=", "");
 			if (hash !== obj.fingerprint) break;
 			const elm = await makeQRcode(new URL("/ra/" + hash, window.location.href).toString());
+			div.innerHTML = "";
 			div.append(elm);
 			console.log("yay, handshook!");
 			break;
@@ -165,8 +184,10 @@ async function handleMessage(
 			div.innerHTML = "";
 			const img = document.createElement("img");
 			img.src = av;
-			img.classList.add("pfp");
-			div.append(img);
+			img.classList.add("pfp", "rapfp");
+			const p = document.createElement("p");
+			p.textContent = `${username}#${discriminator.padStart(4, "0")}`;
+			div.append(img, p);
 			break;
 		}
 		case "pending_login": {

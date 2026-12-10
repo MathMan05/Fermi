@@ -27,6 +27,13 @@ body {
 .raarea {
 	height: stretch;
 	width: 200px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	> img {
+		margin-bottom: 10px;
+	}
 }
 #noti {
 	height: 40px;
@@ -995,6 +1002,7 @@ textarea {
 	display: inline-block;
 	margin-right: 10px;
 }
+
 .pfp,
 .replypfp {
 	display: block;
@@ -1004,6 +1012,10 @@ textarea {
 	object-fit: cover;
 	cursor: pointer;
 	user-select: none;
+}
+.rapfp {
+	width: 120px;
+	height: 120px;
 }
 .leftArrow {
 	z-index: 1;
