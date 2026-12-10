@@ -124,6 +124,10 @@ const app = http.createServer(async (req, res) => {
 		sendFile(path.join(__dirname, "webpage", "template.html"));
 		return;
 	}
+	if (pathstr.startsWith("/ra/")) {
+		sendFile(path.join(__dirname, "webpage", "ra.html"));
+		return;
+	}
 	const filePath = await combinePath("/webpage/" + pathstr, true, pathstr);
 	sendFile(filePath);
 });
