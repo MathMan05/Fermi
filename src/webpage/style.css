@@ -8,6 +8,26 @@ body {
 	-webkit-text-size-adjust: 100%;
 	scrollbar-color: var(--button-bg) var(--primary-bg);
 }
+.sharp {
+	image-rendering: crisp-edges;
+}
+.qrcodearea {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	height: stretch;
+	width: stretch;
+	> canvas {
+		margin-bottom: 10px;
+		border: solid white 4px;
+		border-radius: 4px;
+	}
+}
+.raarea {
+	height: stretch;
+	width: 200px;
+}
 #noti {
 	height: 40px;
 	flex-shrink: 0;
@@ -2630,7 +2650,7 @@ span.instanceStatus {
 	.svgicon {
 		transition: background 0.2s;
 		background: color-mix(in srgb, var(--primary-text-soft), 70% transparent);
-}
+	}
 	.svgicon:hover {
 		background: var(--primary-text-soft);
 	}
@@ -5457,4 +5477,11 @@ img.error::after {
 		margin-right: 20px;
 	}
 	align-items: center;
+}
+.loginprompt {
+	width: 600px;
+}
+.fullelm {
+	display: flex;
+	justify-content: space-around;
 }

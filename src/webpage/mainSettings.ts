@@ -7,6 +7,7 @@ import {oauthScopes} from "./oauth2/util";
 import {buttonColor, Dialog, FormError, Options, Settings} from "./settings";
 import {SuperUser} from "./superuser";
 import {CDNParams} from "./utils/cdnParams";
+import {useCode} from "./utils/ra";
 import {getDeveloperSettings, setDeveloperSettings} from "./utils/storage/devSettings";
 import {getLocalSettings, ServiceWorkerModeValues} from "./utils/storage/localSettings";
 import {getShortcuts, setShortcuts} from "./utils/storage/shortcuts";
@@ -1190,6 +1191,7 @@ export async function showusersettings(localuser: Localuser) {
 			trusted.addHTMLArea(div);
 		}
 	}
+
 	{
 		const trusted = settings.addButton(I18n.oauth2.trusted(), {contained: true});
 		trusted.addMDText(new MarkDown(I18n.oauth2.trustedDesc()));
@@ -1247,6 +1249,15 @@ export async function showusersettings(localuser: Localuser) {
 				trusted.addHTMLArea(div);
 			}
 		})();
+	}
+	{
+		const ra = settings.addButton(I18n.remoteAuth(), {contained: true, noSubmit: true});
+		ra.addTextInput("code:", async (fingerprint) => {
+			await useCode(fingerprint, localuser);
+		});
+		ra.addButtonInput("", I18n.submit(), () => {
+			ra.submit();
+		});
 	}
 	settings.addButton(I18n.localuser.advanced(), {head: true});
 

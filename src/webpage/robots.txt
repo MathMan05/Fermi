@@ -66,6 +66,7 @@ DisallowAITraining: /
 Content-Usage: ai=n
 Disallow: /channel/
 Disallow: /app
+Disallow: /ra/*
 Allow: /invite/
 Allow: /oauth2/
 Allow: /login

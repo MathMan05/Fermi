@@ -3,6 +3,7 @@ import {I18n} from "./i18n.js";
 import {Dialog, FormError} from "./settings.js";
 import {makeRegister} from "./register.js";
 import {safeGoBackLink, trimTrailingSlashes} from "./utils/netUtils";
+import {makeCode} from "./utils/ra.js";
 function generateRecArea(recover = document.getElementById("recover")) {
 	if (!recover) return;
 	recover.innerHTML = "";
@@ -51,19 +52,24 @@ export async function makeLogin(
 	instance = "",
 	handle?: (user: Specialuser) => void,
 ) {
-	const dialog = new Dialog("");
-	const opt = dialog.options;
+	const ra = makeCode();
+	const dialog = new Dialog("", {ltr: true});
+	const opt = dialog.options.addOptions("");
 	opt.addTitle(I18n.login.login());
 	const picker = opt.addInstancePicker(
 		(info) => {
 			form.fetchURL = trimTrailingSlashes(info.api) + "/auth/login";
 			recover(info, rec);
+			ra.setInfo(info.api, info.gateway, info.cdn).then(console.log);
 		},
 		{
 			instance,
 		},
 	);
-	dialog.show(trasparentBg).parentElement!.style.zIndex = "200";
+	const d = dialog.show(trasparentBg);
+	d.parentElement!.style.zIndex = "200";
+	d.classList.add("loginprompt");
+	d.getElementsByTagName("div")[0].classList.add("fullelm");
 
 	const form = opt.addForm(
 		"",
@@ -96,6 +102,7 @@ export async function makeLogin(
 				"Content-type": "application/json; charset=UTF-8",
 			},
 			vsmaller: true,
+			ltr: false,
 		},
 	);
 	const button = form.button.deref();
@@ -114,6 +121,7 @@ export async function makeLogin(
 	const rec = document.createElement("div");
 	form.addHTMLArea(rec);
 	form.addHTMLArea(a);
+	dialog.options.addHTMLArea(ra.div);
 }
 await I18n.done;
 if (window.location.pathname.startsWith("/login")) {

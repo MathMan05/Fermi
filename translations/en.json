@@ -1014,6 +1014,12 @@
 	"useTemplate": "Use $1 as a template",
 	"useTemplateButton": "Use template",
 	"usedFermi": "sent via Fermi",
+	"remoteAuth": "Remote auth",
+	"qrcodetext": "Sign in via QR code",
+	"ra": {
+		"confirm": "Confirm Auth",
+		"bad": "error: bad code"
+	},
 	"oauth2": {
 		"botGuild": "Invite $1 to your guilds",
 		"grantApp": "Grant $1 permissions",

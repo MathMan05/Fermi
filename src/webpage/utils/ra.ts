@@ -1,0 +1,192 @@
+import {I18n} from "../i18n";
+import {Localuser} from "../localuser";
+import {makeQR} from "../qr";
+import {Dialog} from "../settings";
+import {decode64} from "./base64";
+import {CDNParams} from "./cdnParams";
+
+export async function useCode(fingerprint: string, localuser: Localuser) {
+	const j = (await (
+		await fetch(localuser.info.api + "/users/@me/remote-auth", {
+			headers: localuser.headers,
+			method: "POST",
+			body: JSON.stringify({fingerprint}),
+		})
+	).json()) as {
+		handshake_token: string;
+	};
+	if (!j.handshake_token) {
+		const d = new Dialog(I18n.ra.bad(), {ltr: true});
+		d.options.addButtonInput("", I18n.ok(), () => {
+			d.hide();
+		});
+		d.show();
+		return;
+	}
+	const d = new Dialog(I18n.ra.confirm(), {ltr: true});
+	const opt = d.options;
+	opt.addButtonInput("", I18n.yes(), () => {
+		fetch(localuser.info.api + "/users/@me/remote-auth/finish", {
+			headers: localuser.headers,
+			method: "POST",
+			body: JSON.stringify(j),
+		});
+		d.hide();
+	});
+	opt.addButtonInput("", I18n.no(), () => {
+		fetch(localuser.info.api + "/users/@me/remote-auth/cancel", {
+			headers: localuser.headers,
+			method: "POST",
+			body: JSON.stringify(j),
+		});
+		d.hide();
+	});
+	d.show();
+}
+export function makeCode() {
+	const div = document.createElement("div");
+	div.classList.add("raarea");
+	let ws: WebSocket | undefined = undefined;
+	return {
+		div,
+		setInfo: async (api: string, gateway: string, cdn: string) => {
+			const {promise, resolve} = Promise.withResolvers<string>();
+			const url = gateway + "ra";
+			if (ws && ws.url === url) return promise;
+			const kp = crypto.subtle.generateKey(
+				{
+					name: "RSA-OAEP",
+					modulusLength: 2048,
+					hash: "SHA-256",
+					publicExponent: new Uint8Array([1, 0, 1]),
+				},
+				false,
+				["encrypt", "decrypt"],
+			) as Promise<CryptoKeyPair>;
+			if (ws) {
+				ws.close();
+			}
+			ws = new WebSocket(url);
+			ws.onmessage = async (m) => {
+				const obj = JSON.parse(m.data);
+				handleMessage(obj, ws!, await kp, div, cdn, api, resolve);
+			};
+			return promise;
+		},
+	};
+}
+async function makeQRcode(url: string): Promise<HTMLElement> {
+	const div = document.createElement("div");
+	div.classList.add("qrcodearea");
+	const qr = (await makeQR(url))!;
+	const p = document.createElement("p");
+	p.textContent = I18n.qrcodetext();
+	div.append(qr, p);
+
+	return div;
+}
+async function handleMessage(
+	obj: any,
+	ws: WebSocket,
+	kp: CryptoKeyPair,
+	div: HTMLDivElement,
+	cdn: string,
+	api: string,
+	callback: (str: string) => void,
+) {
+	console.log(kp.publicKey);
+
+	switch (obj.op) {
+		case "hello": {
+			const t = setTimeout(() => {
+				if (ws.readyState !== 1) {
+					clearTimeout(t);
+					return;
+				}
+				ws.send('{"op": "heartbeat"}');
+			}, obj.heartbeat_interval);
+
+			const b = await crypto.subtle.exportKey("spki", kp.publicKey);
+			const key = new Uint8Array(b).toBase64();
+			ws.send(
+				JSON.stringify({
+					encoded_public_key: key,
+					op: "init",
+				}),
+			);
+			break;
+		}
+		case "nonce_proof": {
+			try {
+				let b = new Uint8Array(decode64(obj.encrypted_nonce));
+				let back = b.length;
+				while (!b[back]) back--;
+				b = new Uint8Array(b.buffer, 0, back + 1);
+
+				console.log(b);
+				const de = new Uint8Array(await crypto.subtle.decrypt("RSA-OAEP", kp.privateKey, b));
+				ws.send(
+					JSON.stringify({
+						nonce: de.toBase64(),
+						op: "nonce_proof",
+					}),
+				);
+			} catch (e) {
+				console.error(e);
+			}
+			break;
+		}
+		case "pending_remote_init": {
+			const b = await crypto.subtle.exportKey("spki", kp.publicKey);
+			const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", b))
+				.toBase64({alphabet: "base64url"})
+				.replaceAll("=", "");
+			if (hash !== obj.fingerprint) break;
+			const elm = await makeQRcode(new URL("/ra/" + hash, window.location.href).toString());
+			div.append(elm);
+			console.log("yay, handshook!");
+			break;
+		}
+		case "pending_ticket": {
+			let b = new Uint8Array(decode64(obj.encrypted_user_payload));
+			let back = b.length;
+			while (!b[back]) back--;
+			b = new Uint8Array(b.buffer, 0, back + 1);
+
+			console.log(b);
+			const de = await crypto.subtle.decrypt("RSA-OAEP", kp.privateKey, b);
+			const payload = new TextDecoder().decode(de);
+			const [id, discriminator, avatar, username] = payload.split(":");
+			const int = Number((BigInt(id) >> 22n) % 6n);
+			const av =
+				avatar === "0"
+					? `${cdn}/embed/avatars/${int}.png`
+					: `${cdn}/avatars/${id}/${avatar}.png` + new CDNParams({expectedSize: 96});
+			div.innerHTML = "";
+			const img = document.createElement("img");
+			img.src = av;
+			img.classList.add("pfp");
+			div.append(img);
+			break;
+		}
+		case "pending_login": {
+			const ticket = obj.ticket as string;
+			const j = (await (
+				await fetch(`${api}/users/@me/remote-auth/login`, {
+					method: "POST",
+					body: JSON.stringify({ticket}),
+					headers: {"Content-type": "application/json; charset=UTF-8"},
+				})
+			).json()) as {encrypted_token: string};
+			let b = new Uint8Array(decode64(j.encrypted_token));
+			let back = b.length;
+			while (!b[back]) back--;
+			b = new Uint8Array(b.buffer, 0, back + 1);
+
+			console.log(b);
+			const de = new Uint8Array(await crypto.subtle.decrypt("RSA-OAEP", kp.privateKey, b));
+			const payload = new TextDecoder().decode(de);
+			callback(payload);
+		}
+	}
+}
