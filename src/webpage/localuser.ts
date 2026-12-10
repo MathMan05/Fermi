@@ -404,6 +404,7 @@ class Localuser {
 		this.handleVoice();
 		this.mfa_enabled = ready.d.user.mfa_enabled as boolean;
 		this.userinfo.username = this.user.username;
+		if ("email" in this.user) this.userinfo.setEmail(this.user.email as string);
 		this.userinfo.id = this.user.id;
 		this.userinfo.pfpsrc = this.user.getpfpsrc();
 

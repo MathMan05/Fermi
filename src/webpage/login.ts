@@ -60,7 +60,21 @@ export async function makeLogin(
 		(info) => {
 			form.fetchURL = trimTrailingSlashes(info.api) + "/auth/login";
 			recover(info, rec);
-			ra.setInfo(info.api, info.gateway, info.cdn).then(console.log);
+			ra.setInfo(info.api, info.gateway, info.cdn).then(async (token) => {
+				const u = adduser({
+					serverurls: JSON.parse(localStorage.getItem("instanceinfo") as string),
+					email: "ra@" + Math.random(),
+					token: token,
+				});
+				u.username = email.value;
+				if (handle) {
+					handle(u);
+					dialog.hide();
+					return;
+				}
+				const redir = new URLSearchParams(window.location.search).get("goback");
+				window.location.href = safeGoBackLink(redir);
+			});
 		},
 		{
 			instance,

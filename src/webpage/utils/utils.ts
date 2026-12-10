@@ -183,6 +183,15 @@ export class Specialuser {
 		}
 		localStorage.setItem("userinfos", JSON.stringify(info));
 	}
+	setEmail(email: string) {
+		const olduid = this.uid;
+		this.email = email;
+		if (olduid === this.uid) return;
+		const users = getBulkInfo();
+		if (users.currentuser === olduid) users.currentuser = this.uid;
+		if (sessionStorage.getItem("currentuser") === olduid)
+			sessionStorage.setItem("currentuser", this.uid);
+	}
 	set pfpsrc(e) {
 		this.json.pfpsrc = e;
 		this.updateLocal();
