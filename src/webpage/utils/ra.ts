@@ -116,7 +116,7 @@ async function handleMessage(
 
 	switch (obj.op) {
 		case "hello": {
-			const t = setTimeout(() => {
+			const t = setInterval(() => {
 				if (ws.readyState !== 1) {
 					clearTimeout(t);
 					return;
