@@ -23,7 +23,6 @@
 	{
 		"name": "local",
 		"description": "an unlisted localhost instance",
-		"image": "https://raw.githubusercontent.com/spacebarchat/spacebarchat/master/branding/png/Spacebar__Icon-Discord.png",
 		"url": "http://localhost:3001",
 		"display": false
 	}

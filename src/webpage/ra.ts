@@ -1,8 +1,11 @@
+import {I18n} from "./i18n";
+import {Dialog} from "./settings";
 import {useCode} from "./utils/ra";
 import {AccountSwitcher} from "./utils/switcher";
 import {getUsersHighEffort} from "./utils/utils";
 
-if (window.location.pathname.startsWith("/ra")) {
+ra: if (window.location.pathname.startsWith("/ra")) {
+	await I18n.done;
 	const params = new URLSearchParams(window.location.search);
 	const hash = window.location.pathname
 		.split("/")
@@ -18,6 +21,12 @@ if (window.location.pathname.startsWith("/ra")) {
 		canLogOut: false,
 		canHide: false,
 	});
+	if (!a.hasValid()) {
+		const d = new Dialog("");
+		d.options.addText(I18n.noValid());
+		d.show();
+		break ra;
+	}
 	const s = await a.show();
 	console.log(s);
 	await useCode(hash, urls.api, {

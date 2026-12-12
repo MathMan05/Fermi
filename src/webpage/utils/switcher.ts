@@ -41,6 +41,9 @@ export class AccountSwitcher {
 		this.loginurl = loginurl;
 		this.registerurl = registerurl;
 	}
+	hasValid() {
+		return (Object.values(Localuser.users.users) as Specialuser[]).find(this.filter);
+	}
 	async show(): Promise<Specialuser> {
 		const table = document.createElement("div");
 		table.classList.add("flexttb", "accountSwitcher");
