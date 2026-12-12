@@ -96,7 +96,7 @@ if (window.location.pathname.startsWith("/template"))
 			if (!joinable.length) {
 				const l = new URLSearchParams("?");
 				l.set("goback", window.location.href);
-				l.set("instance", instanceString(well)!);
+				l.set("instance", instanceString(well!)!);
 				window.location.href = "/login?" + l.toString();
 			}
 
