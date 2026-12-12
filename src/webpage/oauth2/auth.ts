@@ -1,5 +1,5 @@
 import {I18n} from "../i18n.js";
-import {getapiurls, getUsers, getUsersHighEffort} from "../utils/utils.js";
+import {getUsersHighEffort} from "../utils/utils.js";
 import {Specialuser} from "../utils/utils.js";
 import {Permissions} from "../permissions.js";
 import {AccountSwitcher} from "../utils/switcher.js";
