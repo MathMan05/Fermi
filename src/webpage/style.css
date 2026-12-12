@@ -25,6 +25,7 @@ body {
 	}
 }
 .raarea {
+	height: -webkit-fill-available;
 	height: stretch;
 	width: 200px;
 	display: flex;
