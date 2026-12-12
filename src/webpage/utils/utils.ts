@@ -350,7 +350,6 @@ const stringURLsMap = new Map<
 >();
 
 export interface InstanceUrls {
-	admin?: string;
 	api: string;
 	cdn: string;
 	gateway: string;
@@ -445,7 +444,6 @@ export async function getApiUrlsV2(str: string): Promise<InstanceUrls | null> {
 	try {
 		const info = await fetch(str + "/.well-known/spacebar/client").then((r) => r.json());
 		let urls: InstanceUrls = {
-			admin: info.admin?.baseUrl,
 			api: info.api.baseUrl + "/api/v9", //We don't support anything other than v9
 			gateway: info.gateway.baseUrl,
 			cdn: info.cdn.baseUrl,
