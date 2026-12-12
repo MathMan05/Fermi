@@ -360,7 +360,14 @@ export interface InstanceUrls {
 export interface InstanceInfo extends InstanceUrls {
 	value: string;
 }
-
+function cleanURLs(urls: InstanceUrls | null) {
+	if (!urls) return urls;
+	urls.gateway = urls.gateway.replace(/\/$/, "");
+	urls.cdn = urls.cdn.replace(/\/$/, "");
+	urls.wellknown = urls.wellknown.replace(/\/$/, "");
+	urls.api = urls.api.replace(/\/(v\d+\/?)?$/, "") + "/v9";
+	return urls;
+}
 export async function getapiurls(str: string): Promise<InstanceUrls | null> {
 	str = str.trim();
 	if (!str) return null;
@@ -373,14 +380,24 @@ export async function getapiurls(str: string): Promise<InstanceUrls | null> {
 
 	// Otherwise, fall back to looking it up...
 	try {
-		urls = await getApiUrlsV2(str);
+		urls = cleanURLs(await getApiUrlsV2(str));
 		if (!urls) throw new Error("meow");
 		return urls;
 	} catch {
-		return await getApiUrlsV1(str);
+		return cleanURLs(await getApiUrlsV1(str));
 	}
 }
-
+export function instanceString(wellknown: string) {
+	const insts = getInstances();
+	if (insts) {
+		for (const inst of insts) {
+			if (trimTrailingSlashes(inst.url ?? "") === trimTrailingSlashes(wellknown)) {
+				return inst.name;
+			}
+		}
+	}
+	return wellknown;
+}
 //region Instance list
 export async function getInstanceInfo(str: string): Promise<InstanceInfo | null> {
 	// wait for it to be loaded...? Where is this even comming from?

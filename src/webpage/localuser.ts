@@ -2,7 +2,14 @@ import {Guild} from "./guild.js";
 import {Channel} from "./channel.js";
 import {Direct, Group} from "./direct.js";
 import {User} from "./user.js";
-import {createImg, getapiurls, getBulkUsers, getInstances, SW} from "./utils/utils.js";
+import {
+	createImg,
+	getapiurls,
+	getBulkUsers,
+	getInstances,
+	instanceString,
+	SW,
+} from "./utils/utils.js";
 import {getBulkInfo, Specialuser} from "./utils/utils.js";
 import {
 	channeljson,
@@ -1522,16 +1529,7 @@ class Localuser {
 		this.generateListHTML(elms, channel);
 	}
 	instanceString(): string {
-		const insts = getInstances();
-		if (insts) {
-			for (const inst of insts) {
-				if (trimTrailingSlashes(inst.url ?? "") === trimTrailingSlashes(this.info.wellknown)) {
-					return inst.name;
-				}
-			}
-		}
-		console.log("failed with", insts, this.info.wellknown);
-		return this.info.wellknown;
+		return instanceString(this.info.wellknown);
 	}
 	readonly roleListMap = new WeakMap<
 		HTMLDivElement,

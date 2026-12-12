@@ -1,7 +1,14 @@
 import {Message} from "./message.js";
 import {MarkDown} from "./markdown.js";
 import {embedjson, invitejson} from "./jsontypes.js";
-import {createImg, getapiurls, getBulkUsers, getInstances, Specialuser} from "./utils/utils.js";
+import {
+	createImg,
+	getapiurls,
+	getBulkUsers,
+	getInstances,
+	instanceString,
+	Specialuser,
+} from "./utils/utils.js";
 import {Guild} from "./guild.js";
 import {I18n} from "./i18n.js";
 import {ImagesDisplay} from "./disimg.js";
@@ -417,7 +424,7 @@ class Embed {
 				} else {
 					if (this.json.invite) {
 						const params = new URLSearchParams("");
-						params.set("instance", this.json.invite.url);
+						params.set("instance", instanceString(this.json.invite.url));
 						const encoded = params.toString();
 						const url = `${location.origin}/invite/${this.json.invite.code}?${encoded}`;
 						window.open(url, "_blank");

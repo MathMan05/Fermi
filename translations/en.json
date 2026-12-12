@@ -1012,6 +1012,7 @@
 	"uploadFilesText": "Upload your files here!",
 	"uploadPfp": "Upload avatar:",
 	"useTemplate": "Use $1 as a template",
+	"noRA": "this instance does not support QR code sign in yet",
 	"useTemplateButton": "Use template",
 	"usedFermi": "sent via Fermi",
 	"remoteAuth": "Remote auth",

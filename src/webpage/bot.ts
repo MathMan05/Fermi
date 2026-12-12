@@ -8,6 +8,7 @@ import {PermissionToggle} from "./role.js";
 import {Permissions} from "./permissions.js";
 import {I18n} from "./i18n.js";
 import {CDNParams} from "./utils/cdnParams.js";
+import {instanceString} from "./utils/utils.js";
 class Bot {
 	readonly owner: Localuser;
 	readonly token: string;
@@ -267,7 +268,7 @@ class Bot {
 			noSubmit: true,
 		});
 		const params = new URLSearchParams("");
-		params.set("instance", info.wellknown);
+		params.set("instance", instanceString(info.wellknown));
 		params.set("client_id", id);
 		params.set("scope", "bot");
 		const url = gen.addText("");

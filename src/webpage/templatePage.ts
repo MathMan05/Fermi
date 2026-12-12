@@ -1,6 +1,6 @@
 import {I18n} from "./i18n.js";
 import {templateSkim} from "./jsontypes.js";
-import {getapiurls} from "./utils/utils.js";
+import {getapiurls, instanceString} from "./utils/utils.js";
 import {getBulkUsers, Specialuser} from "./utils/utils.js";
 if (window.location.pathname.startsWith("/template"))
 	(async () => {
@@ -96,7 +96,7 @@ if (window.location.pathname.startsWith("/template"))
 			if (!joinable.length) {
 				const l = new URLSearchParams("?");
 				l.set("goback", window.location.href);
-				l.set("instance", well!);
+				l.set("instance", instanceString(well)!);
 				window.location.href = "/login?" + l.toString();
 			}
 

@@ -60,7 +60,7 @@ export async function makeLogin(
 		(info) => {
 			form.fetchURL = trimTrailingSlashes(info.api) + "/auth/login";
 			recover(info, rec);
-			ra.setInfo(info.api, info.gateway, info.cdn).then(async (token) => {
+			ra.setInfo(info.api, info.gateway, info.cdn, info.wellknown).then(async (token) => {
 				const u = adduser({
 					serverurls: JSON.parse(localStorage.getItem("instanceinfo") as string),
 					email: "ra@" + Math.random(),

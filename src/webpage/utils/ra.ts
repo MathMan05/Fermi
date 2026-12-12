@@ -4,6 +4,7 @@ import {makeQR} from "../qr";
 import {Dialog} from "../settings";
 import {decode64} from "./base64";
 import {CDNParams} from "./cdnParams";
+import {instanceString} from "./utils";
 
 export async function useCode(fingerprint: string, localuser: Localuser) {
 	const j = (await (
@@ -56,9 +57,9 @@ export function makeCode() {
 	let ws: WebSocket | undefined = undefined;
 	const obj = {
 		div,
-		setInfo: async (api: string, gateway: string, cdn: string) => {
+		setInfo: async (api: string, gateway: string, cdn: string, wellknown: string) => {
 			const {promise, resolve} = Promise.withResolvers<string>();
-			const url = gateway + "ra";
+			const url = gateway + "/ra";
 			if (ws && ws.url === url) return promise;
 			const kp = crypto.subtle.generateKey(
 				{
@@ -76,17 +77,21 @@ export function makeCode() {
 			if (old) {
 				old.close();
 			}
-			ws.onclose = async () => {
+			ws.onclose = async (e) => {
 				if (t === ws) {
+					if (e.reason === "not the right WS, sorry") {
+						div.append(I18n.noRA());
+						return;
+					}
 					div.innerHTML = "";
 					await inview();
 					ws = undefined;
-					obj.setInfo(api, gateway, cdn);
+					obj.setInfo(api, gateway, cdn, wellknown);
 				}
 			};
 			ws.onmessage = async (m) => {
 				const obj = JSON.parse(m.data);
-				handleMessage(obj, ws!, await kp, div, cdn, api, resolve);
+				handleMessage(obj, ws!, await kp, div, cdn, api, wellknown, resolve);
 			};
 			return promise;
 		},
@@ -110,6 +115,7 @@ async function handleMessage(
 	div: HTMLDivElement,
 	cdn: string,
 	api: string,
+	wellknown: string,
 	callback: (str: string) => void,
 ) {
 	switch (obj.op) {
@@ -157,7 +163,9 @@ async function handleMessage(
 				.toBase64({alphabet: "base64url"})
 				.replaceAll("=", "");
 			if (hash !== obj.fingerprint) break;
-			const elm = await makeQRcode(new URL("/ra/" + hash, window.location.href).toString());
+			const url = new URL("/ra/" + hash, window.location.href);
+			url.searchParams.set("instance", instanceString(wellknown));
+			const elm = await makeQRcode(url.toString());
 			div.innerHTML = "";
 			div.append(elm);
 			break;
@@ -202,6 +210,10 @@ async function handleMessage(
 			const de = new Uint8Array(await crypto.subtle.decrypt("RSA-OAEP", kp.privateKey, b));
 			const payload = new TextDecoder().decode(de);
 			callback(payload);
+			break;
 		}
+		case 10:
+			ws.close(4999, "not the right WS, sorry");
+			break;
 	}
 }

@@ -4,20 +4,27 @@
 		"description": "The official Harmony community!",
 		"image": "https://codeberg.org/MelodyChat/landing-page/raw/branch/main/assets/harmony.webp",
 		"url": "https://api.harmony.melodychat.org/",
-		"display":true
+		"display": true
 	},
 	{
 		"name": "Harmony Staging",
 		"description": "A staging instance for Harmony",
 		"image": "https://codeberg.org/MelodyChat/landing-page/raw/branch/main/assets/harmony.webp",
 		"url": "https://stg-api.harmony.melodychat.org/",
-		"display":false
+		"display": false
 	},
 	{
 		"name": "Spacebar",
 		"description": "The official Spacebar instance.",
 		"image": "https://raw.githubusercontent.com/spacebarchat/spacebarchat/master/branding/png/Spacebar__Icon-Discord.png",
 		"url": "https://spacebar.chat",
-		"display":false
+		"display": false
+	},
+	{
+		"name": "local",
+		"description": "an unlisted localhost instance",
+		"image": "https://raw.githubusercontent.com/spacebarchat/spacebarchat/master/branding/png/Spacebar__Icon-Discord.png",
+		"url": "http://localhost:3001",
+		"display": false
 	}
 ]
