@@ -1190,6 +1190,7 @@ class Dialog {
 		const background = this.background.deref();
 		if (!background) return;
 		removeAni(background);
+		this.onhide();
 	}
 }
 class InstancePicker implements OptionsElement<InstanceInfo | null> {

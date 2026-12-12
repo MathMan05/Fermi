@@ -15,6 +15,7 @@ export async function useCode(fingerprint: string, api: string, headers: Record<
 	).json()) as {
 		handshake_token: string;
 	};
+	const {promise, resolve} = Promise.withResolvers<void>();
 	if (!j.handshake_token) {
 		const d = new Dialog(I18n.ra.bad(), {ltr: true});
 		d.options.addButtonInput("", I18n.ok(), () => {
@@ -24,17 +25,18 @@ export async function useCode(fingerprint: string, api: string, headers: Record<
 		return;
 	}
 	const d = new Dialog(I18n.ra.confirm(), {ltr: true});
+	d.onhide = resolve;
 	const opt = d.options;
-	opt.addButtonInput("", I18n.yes(), () => {
-		fetch(api + "/users/@me/remote-auth/finish", {
+	opt.addButtonInput("", I18n.yes(), async () => {
+		await fetch(api + "/users/@me/remote-auth/finish", {
 			headers,
 			method: "POST",
 			body: JSON.stringify(j),
 		});
 		d.hide();
 	});
-	opt.addButtonInput("", I18n.no(), () => {
-		fetch(api + "/users/@me/remote-auth/cancel", {
+	opt.addButtonInput("", I18n.no(), async () => {
+		await fetch(api + "/users/@me/remote-auth/cancel", {
 			headers,
 			method: "POST",
 			body: JSON.stringify(j),
@@ -42,6 +44,7 @@ export async function useCode(fingerprint: string, api: string, headers: Record<
 		d.hide();
 	});
 	d.show();
+	return promise;
 }
 async function inview() {
 	if (("hidden" in document) as boolean) {

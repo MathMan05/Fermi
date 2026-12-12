@@ -24,4 +24,5 @@ if (window.location.pathname.startsWith("/ra")) {
 		"Content-type": "application/json; charset=UTF-8",
 		Authorization: s.token,
 	});
+	window.close();
 }
