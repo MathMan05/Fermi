@@ -112,8 +112,6 @@ async function handleMessage(
 	api: string,
 	callback: (str: string) => void,
 ) {
-	console.log(kp.publicKey);
-
 	switch (obj.op) {
 		case "hello": {
 			const t = setInterval(() => {
@@ -141,7 +139,6 @@ async function handleMessage(
 				while (!b[back]) back--;
 				b = new Uint8Array(b.buffer, 0, back + 1);
 
-				console.log(b);
 				const de = new Uint8Array(await crypto.subtle.decrypt("RSA-OAEP", kp.privateKey, b));
 				ws.send(
 					JSON.stringify({
@@ -163,7 +160,6 @@ async function handleMessage(
 			const elm = await makeQRcode(new URL("/ra/" + hash, window.location.href).toString());
 			div.innerHTML = "";
 			div.append(elm);
-			console.log("yay, handshook!");
 			break;
 		}
 		case "pending_ticket": {
@@ -172,7 +168,6 @@ async function handleMessage(
 			while (!b[back]) back--;
 			b = new Uint8Array(b.buffer, 0, back + 1);
 
-			console.log(b);
 			const de = await crypto.subtle.decrypt("RSA-OAEP", kp.privateKey, b);
 			const payload = new TextDecoder().decode(de);
 			const [id, discriminator, avatar, username] = payload.split(":");
@@ -204,7 +199,6 @@ async function handleMessage(
 			while (!b[back]) back--;
 			b = new Uint8Array(b.buffer, 0, back + 1);
 
-			console.log(b);
 			const de = new Uint8Array(await crypto.subtle.decrypt("RSA-OAEP", kp.privateKey, b));
 			const payload = new TextDecoder().decode(de);
 			callback(payload);
