@@ -1017,8 +1017,10 @@
 	"usedFermi": "sent via Fermi",
 	"remoteAuth": "Remote auth",
 	"qrcodetext": "Sign in via QR code",
+	"raWarn": "This logs you in on another device, are you sure you want to do this?",
 	"orUseLink": "Or use this link",
 	"noValid": "No valid users for Remote authentication found",
+	"racode": "code:",
 	"ra": {
 		"confirm": "Confirm Auth",
 		"bad": "error: bad code"

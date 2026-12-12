@@ -1252,7 +1252,7 @@ export async function showusersettings(localuser: Localuser) {
 	}
 	{
 		const ra = settings.addButton(I18n.remoteAuth(), {contained: true, noSubmit: true});
-		ra.addTextInput("code:", async (fingerprint) => {
+		ra.addTextInput(I18n.racode(), async (fingerprint) => {
 			await useCode(fingerprint, localuser.info.api, localuser.headers);
 		});
 		ra.addButtonInput("", I18n.submit(), () => {

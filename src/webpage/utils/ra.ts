@@ -24,9 +24,10 @@ export async function useCode(fingerprint: string, api: string, headers: Record<
 		d.show();
 		return;
 	}
-	const d = new Dialog(I18n.ra.confirm(), {ltr: true});
+	const d = new Dialog(I18n.ra.confirm());
 	d.onhide = resolve;
-	const opt = d.options;
+	d.options.addText(I18n.raWarn());
+	const opt = d.options.addOptions("", {ltr: true});
 	opt.addButtonInput("", I18n.yes(), async () => {
 		await fetch(api + "/users/@me/remote-auth/finish", {
 			headers,
