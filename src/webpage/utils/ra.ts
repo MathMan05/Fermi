@@ -1,15 +1,14 @@
 import {I18n} from "../i18n";
-import {Localuser} from "../localuser";
 import {makeQR} from "../qr";
 import {Dialog} from "../settings";
 import {decode64} from "./base64";
 import {CDNParams} from "./cdnParams";
 import {instanceString} from "./utils";
 
-export async function useCode(fingerprint: string, localuser: Localuser) {
+export async function useCode(fingerprint: string, api: string, headers: Record<string, string>) {
 	const j = (await (
-		await fetch(localuser.info.api + "/users/@me/remote-auth", {
-			headers: localuser.headers,
+		await fetch(api + "/users/@me/remote-auth", {
+			headers,
 			method: "POST",
 			body: JSON.stringify({fingerprint}),
 		})
@@ -27,16 +26,16 @@ export async function useCode(fingerprint: string, localuser: Localuser) {
 	const d = new Dialog(I18n.ra.confirm(), {ltr: true});
 	const opt = d.options;
 	opt.addButtonInput("", I18n.yes(), () => {
-		fetch(localuser.info.api + "/users/@me/remote-auth/finish", {
-			headers: localuser.headers,
+		fetch(api + "/users/@me/remote-auth/finish", {
+			headers,
 			method: "POST",
 			body: JSON.stringify(j),
 		});
 		d.hide();
 	});
 	opt.addButtonInput("", I18n.no(), () => {
-		fetch(localuser.info.api + "/users/@me/remote-auth/cancel", {
-			headers: localuser.headers,
+		fetch(api + "/users/@me/remote-auth/cancel", {
+			headers,
 			method: "POST",
 			body: JSON.stringify(j),
 		});
@@ -104,7 +103,11 @@ async function makeQRcode(url: string): Promise<HTMLElement> {
 	const qr = (await makeQR(url))!;
 	const p = document.createElement("p");
 	p.textContent = I18n.qrcodetext();
-	div.append(qr, p);
+	const a = document.createElement("a");
+	a.textContent = I18n.orUseLink();
+	a.href = url;
+	a.target = "_blank";
+	div.append(qr, p, a);
 
 	return div;
 }

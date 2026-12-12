@@ -1,6 +1,6 @@
 import {I18n} from "../i18n.js";
-import {getapiurls} from "../utils/utils.js";
-import {getBulkUsers, Specialuser} from "../utils/utils.js";
+import {getapiurls, getUsers, getUsersHighEffort} from "../utils/utils.js";
+import {Specialuser} from "../utils/utils.js";
 import {Permissions} from "../permissions.js";
 import {AccountSwitcher} from "../utils/switcher.js";
 import {handle2fa} from "../settings.js";
@@ -48,10 +48,8 @@ type botjsonfetch = {
 };
 
 if (window.location.pathname.startsWith("/oauth2")) {
-	const users = getBulkUsers();
 	const params = new URLSearchParams(window.location.search);
-	//TODO replace me
-	const well = params.get("instance") || "http://localhost:3001";
+
 	const permstr = params.get("permissions");
 
 	const response_type = params.get("response_type");
@@ -59,38 +57,9 @@ if (window.location.pathname.startsWith("/oauth2")) {
 
 	const guildPick = scopes?.includes("bot");
 
-	const joinable: Specialuser[] = [];
-
-	for (const key in users.users) {
-		if (Object.prototype.hasOwnProperty.call(users.users, key)) {
-			const user: Specialuser = users.users[key];
-			if (well && user.serverurls.wellknown.includes(well)) {
-				joinable.push(user);
-			}
-		}
-	}
-
-	let urls: {api: string; cdn: string} | undefined;
-
-	if (!joinable.length && well) {
-		const out = await getapiurls(well);
-		if (out) {
-			urls = out;
-			for (const key in users.users) {
-				if (Object.prototype.hasOwnProperty.call(users.users, key)) {
-					const user: Specialuser = users.users[key];
-					if (user.serverurls.api.includes(out.api)) {
-						joinable.push(user);
-					}
-					console.log(user);
-				}
-			}
-		} else {
-			throw new Error("Someone needs to handle the case where the servers don't exist");
-		}
-	} else {
-		urls = joinable[0].serverurls;
-	}
+	//TODO replace me
+	const well = params.get("instance") || "http://localhost:3001";
+	const {joinable, urls} = await getUsersHighEffort(well);
 
 	if (!joinable.length) {
 		document.getElementById("AcceptInvite")!.textContent = "Create an account to invite the bot";

@@ -397,6 +397,30 @@ export function instanceString(wellknown: string) {
 	}
 	return wellknown;
 }
+export function getUsers(well: string) {
+	const joinable: Specialuser[] = [];
+	const users = getBulkUsers();
+	const m = getStringURLMapPair()[0];
+	well = m.get(well.toLowerCase()) ?? well;
+
+	for (const user of Object.values(users.users) as Specialuser[]) {
+		if (well && user.serverurls.wellknown.includes(well)) {
+			joinable.push(user);
+		}
+	}
+	return joinable;
+}
+export async function getUsersHighEffort(well: string) {
+	let joinable = getUsers(well);
+	if (joinable.length) return {joinable, urls: joinable[0].serverurls};
+
+	const urls = await getapiurls(well);
+	if (urls) {
+		return {joinable: getUsers(urls.api), urls};
+	} else {
+		throw new Error("Someone needs to handle the case where the servers don't exist");
+	}
+}
 //region Instance list
 export async function getInstanceInfo(str: string): Promise<InstanceInfo | null> {
 	// wait for it to be loaded...? Where is this even comming from?

@@ -1017,6 +1017,7 @@
 	"usedFermi": "sent via Fermi",
 	"remoteAuth": "Remote auth",
 	"qrcodetext": "Sign in via QR code",
+	"orUseLink": "Or use this link",
 	"ra": {
 		"confirm": "Confirm Auth",
 		"bad": "error: bad code"

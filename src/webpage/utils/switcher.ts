@@ -89,7 +89,7 @@ export class AccountSwitcher {
 						return;
 					}
 					res(specialUser);
-					userInfo.remove();
+					table.remove();
 				});
 			}
 			if (this.canCreate) {

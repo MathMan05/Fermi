@@ -10,6 +10,7 @@ import "./audio/page.js";
 import "./404.js";
 import type * as C from "./typeChecker/chekerIndex.js";
 import {SuperUser} from "./superuser.js";
+import "./ra.js";
 
 if (window.location.pathname === "/app") {
 	window.location.pathname = "/channels/@me";
