@@ -2,14 +2,7 @@ import {Guild} from "./guild.js";
 import {Channel} from "./channel.js";
 import {Direct, Group} from "./direct.js";
 import {User} from "./user.js";
-import {
-	createImg,
-	getapiurls,
-	getBulkUsers,
-	getInstances,
-	instanceString,
-	SW,
-} from "./utils/utils.js";
+import {createImg, getapiurls, getBulkUsers, instanceString, SW} from "./utils/utils.js";
 import {getBulkInfo, Specialuser} from "./utils/utils.js";
 import {
 	channeljson,
@@ -47,7 +40,6 @@ import {getDeveloperSettings} from "./utils/storage/devSettings";
 import {PromiseLock} from "./utils/promiseLock.js";
 import {CDNParams} from "./utils/cdnParams.js";
 import {SnowFlake} from "./snowflake.js";
-import {trimTrailingSlashes} from "./utils/netUtils.js";
 import {Versions} from "./versions.js";
 import {Shortcut} from "./shortcuts/shortcut.js";
 import {getShortcuts} from "./utils/storage/shortcuts.js";
