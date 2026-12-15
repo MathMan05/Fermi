@@ -57,8 +57,7 @@ if (window.location.pathname.startsWith("/oauth2")) {
 
 	const guildPick = scopes?.includes("bot");
 
-	//TODO replace me
-	const well = params.get("instance") || "http://localhost:3001";
+	const well = params.get("instance") || "Harmony";
 	const {joinable, urls} = await getUsersHighEffort(well);
 
 	if (!joinable.length) {

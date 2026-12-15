@@ -12,8 +12,7 @@ ra: if (window.location.pathname.startsWith("/ra")) {
 		.filter((_) => _)
 		.at(-1);
 	if (!hash) throw new Error("hash is required?");
-	//TODO replace me
-	const well = params.get("instance") || "http://localhost:3001";
+	const well = params.get("instance") || "Harmony";
 	const {joinable, urls} = await getUsersHighEffort(well);
 	const allowed = new Set(joinable.map((_) => _.uid));
 	const a = new AccountSwitcher((_) => allowed.has(_.uid), {
