@@ -14,6 +14,7 @@
 		"whatelse": "What else do you think should happen?",
 		"whereever": "Wherever this is"
 	},
+	"logoutAccount": "Logout of account",
 	"nomics": "No mics found",
 	"mfa": {
 		"totp": "TOTP",
