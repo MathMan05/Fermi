@@ -540,6 +540,10 @@
 		"2faDisable": "2FA 비활성화",
 		"2faEnable": "2FA 활성화",
 		"CheckUpdate": "업데이트 확인",
+		"clockFormatOverrideValues": {
+			"12hour": "AM/PM 사용",
+			"24hour": "24시간제 사용"
+		},
 		"PasswordsNoMatch": "비밀번호가 일치하지 않습니다",
 		"TOSURL": "이용 약관 URL:",
 		"VoiceWarning": "이 기능을 활성화하시겠습니까? 이 기능은 매우 실험적이며 문제가 발생할 가능성이 높습니다. (이 기능은 개발자를 위한 것이므로 무엇을 하는지 모르는 경우 활성화하지 마십시오)",
@@ -593,6 +597,7 @@
 		"appID": "애플리케이션 ID: $1",
 		"showSecret": "클라이언트 비밀 키 표시",
 		"clientSecret": "클라이언트 비밀 키: $1",
+		"done": "완료",
 		"secret": "비밀 키",
 		"publicAvaliable": "봇을 공개적으로 초대할 수 있게 할까요?",
 		"refreshPage": "새로 고침하여 적용",
