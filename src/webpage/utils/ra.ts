@@ -6,6 +6,9 @@ import {CDNParams} from "./cdnParams";
 import {instanceString} from "./utils";
 
 export async function useCode(fingerprint: string, api: string, headers: Record<string, string>) {
+	if (URL.canParse(fingerprint)) {
+		fingerprint = new URL(fingerprint).pathname.split("/").at(-1)!;
+	}
 	const j = (await (
 		await fetch(api + "/users/@me/remote-auth", {
 			headers,
