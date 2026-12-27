@@ -134,7 +134,6 @@ class Localuser {
 			loading.classList.add("doneloading");
 			loaddesc.textContent = I18n.loaded();
 			loading.classList.remove("loading");
-			console.log("done loading");
 		});
 
 		onswap?.(thisUser);
@@ -237,7 +236,6 @@ class Localuser {
 					}),
 				);
 				this.searchMap.set(nonce, async (e) => {
-					console.log(e);
 					if (e.members && e.members[0]) {
 						if (e.members[0].user) {
 							res(
@@ -320,7 +318,6 @@ class Localuser {
 	trace: {trace: trace; time: Date}[] = [];
 	handleTrace(str: string[]) {
 		const json = str.map((_) => JSON.parse(_)) as trace[];
-		console.log(json);
 		this.trace.push(
 			...json.map((trace) => {
 				return {trace, time: new Date()};
@@ -438,8 +435,6 @@ class Localuser {
 			this.guilds.set(temp.id, temp);
 		}
 		if (ready.d.user_guild_settings) {
-			console.log(ready.d.user_guild_settings.entries);
-
 			for (const thing of ready.d.user_guild_settings.entries) {
 				(this.guilds.get(thing.guild_id) as Guild).notisetting(thing);
 			}
@@ -578,7 +573,6 @@ class Localuser {
 							await this.handleEvent(temp);
 
 							if (temp.op === 0 && temp.t === "READY") {
-								console.log("in here?");
 								returny();
 							}
 						} catch (e) {
@@ -713,23 +707,19 @@ class Localuser {
 						if (this.swapped) return;
 						loaddesc.textContent = I18n.retrying();
 						this.initwebsocket().then(async () => {
-							console.log("FINE ME");
 							this.loaduser();
 							await this.init();
 							const loading = document.getElementById("loading") as HTMLElement;
 							loading.classList.add("doneloading");
 							loading.classList.remove("loading");
 							loaddesc.textContent = I18n.loaded();
-							console.log("done loading");
 						});
 					},
 					200 + this.errorBackoff * 2800,
 				);
 			} else loaddesc.textContent = I18n.unableToConnect();
 		});
-		console.log("here?");
 		await promise;
-		console.warn("huh");
 		return true;
 	}
 	readonly interNonceMap = new Map<string, Message>();
@@ -998,7 +988,6 @@ class Localuser {
 							_.voice_states.forEach((status) => {
 								if (this.voiceFactory && status.channel_id) {
 									this.voiceFactory.voiceStateUpdate(status);
-									console.log(status);
 								}
 							}),
 						);
@@ -1171,7 +1160,6 @@ class Localuser {
 			this.generateFavicon();
 		} else if (temp.op === 10) {
 			if (!this.ws) return;
-			console.log("heartbeat down");
 			this.heartbeat_interval = temp.d.heartbeat_interval;
 			this.ws.send(JSON.stringify({op: 1, d: this.lastSequence}));
 		} else if (temp.op === 11) {
@@ -1688,7 +1676,6 @@ class Localuser {
 	}
 	async getSidePannel() {
 		if (this.ws && this.focusChannel) {
-			console.log(this.focusChannel.guild.id);
 			this.memberListQue();
 			if (this.focusChannel.guild.id === "@me") {
 				return;
@@ -1704,7 +1691,6 @@ class Localuser {
 				}),
 			);
 		} else {
-			console.log("false? :3");
 		}
 	}
 	async goToState(state: [string, string | undefined, string | undefined]) {
@@ -1780,7 +1766,6 @@ class Localuser {
 		if (!guild) {
 			guild = this.guilds.get("@me");
 		}
-		console.log(forceReload);
 		if (!forceReload && this.focusGuild === guild) {
 			return guild;
 		}
@@ -1799,7 +1784,6 @@ class Localuser {
 		this.focusGuild = guild;
 		(document.getElementById("serverName") as HTMLElement).textContent = guild.properties.name;
 		const banner = document.getElementById("servertd");
-		console.log(guild.banner, banner);
 		if (banner) {
 			if (guild.banner) {
 				//https://cdn.discordapp.com/banners/677271830838640680/fab8570de5bb51365ba8f36d7d3627ae.webp?size=240
@@ -1867,7 +1851,6 @@ class Localuser {
 		elm.style.position = "relative";
 		elm.draggable = true;
 		elm.addEventListener("dragenter", (event) => {
-			console.log("enter");
 			event.preventDefault();
 			event.stopImmediatePropagation();
 		});
@@ -1918,7 +1901,6 @@ class Localuser {
 
 			const height = elm.getBoundingClientRect().height;
 			let arr = this.guildOrder;
-			console.warn(arr === this.guildOrder);
 			let found = arr.find((elm) => {
 				if (elm === thing) {
 					return true;
@@ -1929,7 +1911,6 @@ class Localuser {
 				return false;
 			});
 			if (found && "guilds" in found && found !== thing) arr = found.guilds;
-			console.warn(arr === this.guildOrder);
 			const removeThingy = (thing = thingy) => {
 				const index = this.guildOrder.indexOf(thing);
 				if (-1 !== index) this.guildOrder.splice(index, 1);
@@ -1940,7 +1921,6 @@ class Localuser {
 					}
 				});
 			};
-			console.log(arr, found);
 			if (event.offsetY < 0.3 * 48) {
 				removeThingy();
 				elm.before(this.dragged);
@@ -1996,7 +1976,6 @@ class Localuser {
 					elm.append(drag);
 				}
 			}
-			console.log(this.guildOrder);
 			this.guildOrder = this.guildOrder.filter((folder) => {
 				if (folder instanceof Guild) return true;
 				if (folder.guilds.length === 0) {
@@ -2586,7 +2565,6 @@ class Localuser {
 		d.options.addButtonInput("", I18n.submit(), async () => {
 			const dom = text.value;
 			d.options.removeAll();
-			console.log(dom);
 			const res = await fetch(this.info.api + "/users/@me/connections/domain/" + dom, {
 				method: "POST",
 				headers: this.headers,
@@ -2641,18 +2619,12 @@ class Localuser {
 			return alert(I18n.localuser.confuseNoBot());
 		}
 		const bot: User = new User(json.bot, this);
-		const form = container.addSubForm(
-			I18n.localuser.editingBot(bot.username),
-			(out) => {
-				console.log(out);
-			},
-			{
-				method: "PATCH",
-				fetchURL: this.info.api + "/applications/" + appId + "/bot",
-				headers: this.headers,
-				traditionalSubmit: true,
-			},
-		);
+		const form = container.addSubForm(I18n.localuser.editingBot(bot.username), () => {}, {
+			method: "PATCH",
+			fetchURL: this.info.api + "/applications/" + appId + "/bot",
+			headers: this.headers,
+			traditionalSubmit: true,
+		});
 		form.addTextInput(I18n.localuser.botUsername(), "username", {
 			initText: bot.username,
 		});
@@ -2735,7 +2707,6 @@ class Localuser {
 			this,
 		);
 		this.favorites.addStickerFreq(sticker.id);
-		console.log(sticker);
 		if (this.focusChannel) {
 			this.focusChannel.sendMessage("", {
 				embeds: [],
@@ -2804,7 +2775,6 @@ class Localuser {
 			const width = menu.getBoundingClientRect().width;
 			let left = 0;
 			let right = width < 370 ? Infinity : 0;
-			console.warn(right, width);
 			for (const gif of gifReturns) {
 				const div = document.createElement("div");
 				div.classList.add("gifBox");
@@ -3250,7 +3220,6 @@ class Localuser {
 			box,
 			md,
 		);
-		console.log(sorted, search);
 	}
 	search(box: HTMLDivElement, md: MarkDown, str: string, pre: boolean) {
 		if (!pre) {
@@ -3430,7 +3399,6 @@ class Localuser {
 						before.onchange = (_) => {
 							if (before.dateValue) p.set("max_id", SnowFlake.DateToID(before.dateValue));
 							else p.delete("max_id");
-							console.log([...p.entries()], before.dateValue);
 						};
 
 						const a = p.get("min_id");
@@ -3440,7 +3408,6 @@ class Localuser {
 						after.onchange = (_) => {
 							if (after.dateValue) p.set("min_id", SnowFlake.DateToID(after.dateValue));
 							else p.delete("min_id");
-							console.log([...p.entries()], after.dateValue);
 						};
 						opt.addCheckboxInput(I18n.search.includensfw(), () => {}, {
 							initState: p.get("include_nsfw") !== "false",
@@ -3596,7 +3563,6 @@ class Localuser {
 							htmls.push(h3);
 						}
 						const html = message.buildhtml(undefined, true);
-						if (message.div) console.error(message.div);
 						html.addEventListener("click", async () => {
 							try {
 								sideContainDiv.classList.add("hideSearchDiv");
