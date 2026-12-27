@@ -1852,7 +1852,7 @@ class Channel extends SnowFlake {
 				this.voice?.stopStream();
 			} else {
 				const stream = await navigator.mediaDevices.getDisplayMedia();
-				const v = await this.voice?.createLive(stream);
+				await this.voice?.createLive(stream);
 			}
 			updateLiveIcon();
 		};
