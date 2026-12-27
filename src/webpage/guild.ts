@@ -530,7 +530,6 @@ class Guild extends SnowFlake {
 					return div;
 				}),
 			);
-			console.log(members);
 		};
 		loadResults();
 	}
@@ -627,7 +626,6 @@ class Guild extends SnowFlake {
 
 			form.addHR();
 
-			console.log(textChannels, this.channels);
 			const options = ["DISCOVERABLE", "COMMUNITY", "INVITES_DISABLED"] as const;
 			const defaultIndex = options.findIndex((_) => this.properties.features.includes(_));
 			form.addSelect(
@@ -677,7 +675,6 @@ class Guild extends SnowFlake {
 				delete e.s4;
 				e.system_channel_flags = bits;
 				let temp = this.properties.features;
-				console.log([...temp]);
 				//@ts-ignore
 				temp = temp.filter((_) => !options.includes(_));
 				temp.push(e.features);
@@ -1481,7 +1478,6 @@ class Guild extends SnowFlake {
 		if (!member) return;
 		member.update(json);
 		if (member === this.member) {
-			console.log(member);
 			this.loadGuild();
 		}
 	}
@@ -1640,12 +1636,10 @@ class Guild extends SnowFlake {
 		let build = "";
 		for (const thing of this.headchannels) {
 			build += thing.name + ":" + thing.position + "\n";
-			console.log(thing.children);
 			for (const thingy of thing.children) {
 				build += "   " + thingy.name + ":" + thingy.position + "\n";
 			}
 		}
-		console.log(build);
 	}
 	calculateReorder(movedId?: string) {
 		let position = 0;
@@ -1665,7 +1659,6 @@ class Guild extends SnowFlake {
 				thisthing.position = thing.position = position;
 			}
 
-			console.log(position);
 			if (thing.move_id && thing.move_id !== thing.parentId) {
 				thing.parentId = thing.move_id;
 				thisthing.parent_id = thing.parent?.id;
@@ -1695,7 +1688,6 @@ class Guild extends SnowFlake {
 		} else {
 			if (channel) find.parent_id = channel.parent?.id || null;
 		}
-		console.log(build);
 		this.printServers();
 		if (build.length === 0) {
 			return;
@@ -1703,7 +1695,6 @@ class Guild extends SnowFlake {
 		const serverbug = false;
 		if (serverbug) {
 			for (const thing of build) {
-				console.log(build, thing);
 				fetch(this.info.api + "/guilds/" + this.id + "/channels", {
 					method: "PATCH",
 					headers: this.headers,
@@ -1950,7 +1941,6 @@ class Guild extends SnowFlake {
 			}
 		}
 		if (this.prevchannel && ID !== null && this.prevchannel.visible) {
-			console.log(this.prevchannel);
 			await this.prevchannel.getHTML(addstate, undefined, message);
 			return;
 		}
@@ -2092,21 +2082,6 @@ class Guild extends SnowFlake {
 		if (channel.parent) {
 			channel.parent.children = channel.parent.children.filter((_) => _ !== channel);
 		}
-		/*
-		const build=[];
-		for(const thing of this.channels){
-		console.log(thing.id);
-		if(thing!==channel){
-		build.push(thing)
-		}else{
-		console.log("fail");
-		if(thing.parent){
-		thing.parent.delChannel(json);
-		}
-		}
-		}
-		this.channels=build;
-		*/
 		this.printServers();
 	}
 	createChannel(name: string, type: number) {
