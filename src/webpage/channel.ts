@@ -3237,7 +3237,6 @@ class Channel extends SnowFlake {
 			notinumber = null;
 		}
 		notinumber ??= this.guild.messageNotifications;
-		console.warn("info:", notinumber);
 		switch (Number(notinumber)) {
 			case 0:
 				return "all";
@@ -3643,7 +3642,6 @@ class Channel extends SnowFlake {
 		let ctype: string | undefined;
 		const maybeUpdate = () => {
 			if ("updatePosition" in this && this.updatePosition instanceof Function) {
-				console.log("here?");
 				this.updatePosition(Date.now());
 			}
 		};
