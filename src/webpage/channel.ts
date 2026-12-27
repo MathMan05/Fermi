@@ -88,7 +88,6 @@ class Channel extends SnowFlake {
 		this.lastreadmessageidint = id;
 		const m = this.messages.get(this.idToNext.get(cur as string) as string);
 		if (m) {
-			console.log(m);
 			m.generateMessage();
 		}
 		const m2 = this.messages.get(this.idToNext.get(id as string) as string);
@@ -955,7 +954,6 @@ class Channel extends SnowFlake {
 				thing.parentId = thing.move_id;
 				thisthing.parent_id = thing.parent?.id;
 				thing.move_id = undefined;
-				//console.log(this.guild.channelids[thisthing.parent_id.id]);
 			}
 			if (thisthing.position || thisthing.parent_id) {
 				build.push(thisthing);
@@ -1185,7 +1183,6 @@ class Channel extends SnowFlake {
 			u.volume = this.localuser.getUserAudio(u.id) / 100;
 		};
 		this.voice.onMemberChange = async (memb, joined) => {
-			console.log(memb, joined);
 			if (typeof memb !== "string") {
 				await Member.new(memb, this.guild);
 			}
@@ -1218,7 +1215,6 @@ class Channel extends SnowFlake {
 				}
 			}
 			const tray = this.voiceTray.get(id);
-			console.log("tray! :3");
 			if (tray && tray.parentElement) {
 				const parent = tray.parentElement;
 				const pfp = parent.children[0].getElementsByClassName("pfp")[0];
@@ -1235,7 +1231,6 @@ class Channel extends SnowFlake {
 	async updateVoiceUsers() {
 		const voiceUsers = this.voiceUsers.deref();
 		if (!voiceUsers || !this.voice) return;
-		console.warn(this.voice.userids);
 
 		const html = (
 			await Promise.all(
@@ -1244,7 +1239,6 @@ class Channel extends SnowFlake {
 					.toArray()
 					.map(async (_) => {
 						const user = await User.resolve(_[0], this.localuser);
-						console.log(user);
 						const member = await Member.resolveMember(user, this.guild);
 						const array = [member, _[1]] as [Member, (typeof _)[1]];
 						return array;
@@ -1289,7 +1283,6 @@ class Channel extends SnowFlake {
 			return;
 		}
 		this.mentions = 0;
-		console.log(this.trueLastMessageid);
 		fetch(this.info.api + "/channels/" + this.id + "/messages/" + this.trueLastMessageid + "/ack", {
 			method: "POST",
 			headers: this.headers,
@@ -1308,7 +1301,6 @@ class Channel extends SnowFlake {
 	coatDropDiv(div: HTMLDivElement, container: HTMLElement | false = false) {
 		div.style.position = "relative";
 		div.addEventListener("dragenter", (event) => {
-			console.log("enter");
 			event.preventDefault();
 		});
 		const dragDiv = () => {
@@ -1355,13 +1347,10 @@ class Channel extends SnowFlake {
 				container.prepend(Channel.dragged[1] as HTMLDivElement);
 				this.children.unshift(that);
 			} else {
-				console.log(this, Channel.dragged);
 				let thisy = this as Channel;
 				if (that.type === 4) {
-					console.log("check", this);
 					if (this.parent) {
 						thisy = this.parent;
-						console.log("overwrite :3", thisy);
 					}
 				}
 				that.move_id = thisy.parentId;
@@ -1382,7 +1371,6 @@ class Channel extends SnowFlake {
 						}
 					}
 					that.parent.children = build;
-					console.log(build);
 				} else {
 					const build: Channel[] = [];
 					for (let i = 0; i < thisy.guild.headchannels.length; i++) {
@@ -1499,7 +1487,6 @@ class Channel extends SnowFlake {
 			m1 = this.idToPrev.get(m1);
 		}
 		await Promise.all(waits);
-		console.log(waits);
 	}
 	async focus(id: string, flash = true) {
 		const prom = this.getMessages(id);
@@ -1587,7 +1574,6 @@ class Channel extends SnowFlake {
 		//TODO make a loading screen thingy if the video isn't progressing in time yet
 		const box = this.boxMap.get(id);
 		if (!box) return;
-		console.log("vid", elm);
 		box.append(elm);
 	}
 	makeBig(box: HTMLElement) {
@@ -1653,7 +1639,6 @@ class Channel extends SnowFlake {
 
 		if (!this.voice) return;
 		if (box) {
-			console.warn("purge:" + id);
 			const vid = this.voice.videos.get(id);
 			if (vid && change.video) {
 				this.boxVid(id, vid);
@@ -1692,7 +1677,6 @@ class Channel extends SnowFlake {
 
 		const tray = this.voiceTray.get(id);
 		if (tray) {
-			console.warn("tray build", tray, change);
 			tray.innerHTML = "";
 			if (change.muted) {
 				const span = document.createElement("span");
@@ -1869,7 +1853,6 @@ class Channel extends SnowFlake {
 			} else {
 				const stream = await navigator.mediaDevices.getDisplayMedia();
 				const v = await this.voice?.createLive(stream);
-				console.log(v);
 			}
 			updateLiveIcon();
 		};
@@ -1913,7 +1896,6 @@ class Channel extends SnowFlake {
 		voiceArea.append(users, buttonRow);
 		this.voice.onVideo = (vid, id) => {
 			this.localuser.regenVoiceIcons();
-			console.warn("happened");
 			this.boxVid(id, vid);
 			updateVideoIcon();
 		};
@@ -1987,7 +1969,6 @@ class Channel extends SnowFlake {
 					this.updateEvents.delete(up);
 					return;
 				}
-				console.log(this.updateEvents);
 				const c = await this.renderThread(false);
 				if (!c) return;
 				div.after(c);
@@ -2845,7 +2826,6 @@ class Channel extends SnowFlake {
 			"",
 			(_, sent: any) => {
 				notiselect.hide();
-				console.log(sent);
 				this.message_notifications = sent.channel_overrides[this.id].message_notifications;
 			},
 			{
@@ -3002,7 +2982,7 @@ class Channel extends SnowFlake {
 		if (!this.messages.has(id)) {
 			await this.getmessage(id);
 		} else {
-			console.log("have " + id);
+			//console.log("have " + id);
 		}
 		await Promise.all([this.grabBefore(id), this.grabAfter(id)]);
 	}
