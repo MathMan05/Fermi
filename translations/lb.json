@@ -17,6 +17,7 @@
 		"passwordCond": "Passwuert:",
 		"backup": "Backup-Code"
 	},
+	"nosymstem": "Keng Systemmessagen",
 	"filesize": {
 		"B": "B",
 		"KB": "KB",
