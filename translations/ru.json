@@ -1035,6 +1035,9 @@
 		"grantApp": "Предоставить $1 разрешения",
 		"trusted": "Доверенные приложения",
 		"readableNames": {
+			"activitiesDOTread": "Смотреть активности",
+			"applicationsDOTcommands": "Добавлять команды в гильдию",
+			"bot": "Добавлять ботов",
 			"connections": "Видеть интеграции",
 			"dm_channelsDOTread": "Читать ЛС",
 			"email": "Видеть адрес ел. почты",
